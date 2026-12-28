@@ -1,0 +1,163 @@
+/* The design system. Every colour, font, size, space and radius is a variable here,
+   and CSS Modules only use these variables. Change the look of the whole app here. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces, from furthest back to closest */
+  --color-bg: #0c0c0e;
+  --color-raised: #1d1d22;
+  --color-field: #0c0c0e;
+
+  /* Card surface and border: slightly lighter at the top, like light from above */
+  --gradient-panel: linear-gradient(180deg, #19191d, #131316);
+  --gradient-edge: linear-gradient(180deg, #3b3b44, #232328 40%);
+
+  /* Page backdrop */
+  --color-dot: rgb(255 255 255 / 9%);
+  --gradient-backdrop: radial-gradient(60rem 30rem at 15% -8rem, rgb(139 126 255 / 13%), transparent);
+
+  /* Text */
+  --color-text: #f5f5f7;
+  --color-text-muted: #a1a1aa;
+  --color-placeholder: #92929b;
+  --color-on-accent: #ffffff;
+
+  /* Lines */
+  --color-border: #2a2a30;
+  --color-field-border: #6a6a73;
+  --color-field-border-hover: #8e8e98;
+
+  /* Main accent: blue-purple. For the main action, progress and focus. */
+  --color-accent: #8b7eff;
+  --color-accent-tint: rgb(139 126 255 / 14%);
+  --color-focus: var(--color-accent);
+  --color-focus-ring: rgb(139 126 255 / 30%);
+  --gradient-button: linear-gradient(90deg, #5b3df0, #4059ea);
+
+  /* Failure accent: orange. For the step where a payment stopped. */
+  --color-failed: #f0965a;
+  --color-failed-tint: rgb(240 150 90 / 14%);
+
+  /* Form errors */
+  --color-error: #f87171;
+  --color-error-ring: rgb(248 113 113 / 30%);
+  --color-error-tint: rgb(248 113 113 / 10%);
+
+  /* Brand gradient, orange to purple. Headline accent, header tagline, and the line from a failure to its explanation. */
+  --gradient-brand: linear-gradient(90deg, #f0965a, #cf8080 38%, #a97bd0 66%, #8b7eff);
+
+  /* Logo tile */
+  --gradient-logo: linear-gradient(145deg, #3a404e, #1e202b);
+  --color-logo-border: #434857;
+  --color-logo-tile: #282b37;
+
+  /* Shadows */
+  --shadow-card: 0 1.5rem 3rem rgb(0 0 0 / 40%);
+  --shadow-button: inset 0 1px 0 rgb(255 255 255 / 14%), 0 1px 2px rgb(0 0 0 / 40%);
+
+  /* Type */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-logo: 1.5rem;
+  --text-title: 1.75rem;
+  /* Follows the width of its container (cqi), so each headline sentence stays on one line */
+  --text-display: clamp(1.25rem, 7.4cqi, 3.5rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Page frame, shared by every page */
+  --page-width: 88rem;
+  --page-padding: clamp(1rem, 4vw, 3rem);
+
+  /* Cards, fields and buttons */
+  --card-padding: 2.5rem;
+  --field-gap: 1.25rem;
+  --section-gap: 1.75rem;
+  --control-height: 3rem;
+
+  /* Radius: controls, the logo tile, cards, round things */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-full: 999px;
+
+  /* Motion */
+  --transition: 150ms ease;
+}
+
+/* Resets: remove browser defaults so every page starts the same */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The backdrop behind every page: a soft light at the top, and dots that fade out below it */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: min(48rem, 100%);
+  pointer-events: none;
+}
+
+body::before {
+  background: var(--gradient-backdrop);
+}
+
+body::after {
+  background: radial-gradient(circle, var(--color-dot) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem;
+  mask-image: linear-gradient(currentColor, transparent);
+}
+
+button,
+input {
+  color: inherit;
+  font: inherit;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+/* Visible outline for keyboard users, on every element */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}

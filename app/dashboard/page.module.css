@@ -1,0 +1,13 @@
+/* The dashboard placeholder. */
+
+.heading {
+  font-size: var(--text-title);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.text {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}

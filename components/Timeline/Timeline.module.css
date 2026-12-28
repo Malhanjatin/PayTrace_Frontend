@@ -1,0 +1,215 @@
+/* Timeline: steps joined by a line. It responds to the width of the nearest
+   container (an element with container-type), not to the screen. */
+
+.timeline {
+  --node: 1.75rem;
+  --line: 2px;
+  --gap: var(--space-4);
+
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--gap);
+}
+
+.step {
+  --step-color: var(--color-accent);
+  --step-tint: var(--color-accent-tint);
+
+  position: relative;
+}
+
+.failed {
+  --step-color: var(--color-failed);
+  --step-tint: var(--color-failed-tint);
+}
+
+/* The circle with a tick or cross */
+.node {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--step-color);
+  border-radius: var(--radius-full);
+  background: var(--step-tint);
+  color: var(--step-color);
+}
+
+.node svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 2.25;
+}
+
+.time {
+  display: block;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.event {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.4;
+  /* Two even lines instead of one word left alone */
+  text-wrap: balance;
+}
+
+.failed .event {
+  color: var(--color-failed);
+  font-weight: 600;
+}
+
+/* The line to the next step: a grey track (::before) under the progress (::after) */
+.step:not(:last-child)::before,
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--node) - var(--line)) / 2);
+  left: calc(var(--node) + var(--space-2));
+  width: calc(100% + var(--gap) - var(--node) - 2 * var(--space-2));
+  height: var(--line);
+  border-radius: var(--radius-full);
+}
+
+.step::before {
+  background: var(--color-border);
+}
+
+.step::after {
+  background: var(--color-accent);
+  transform-origin: left top;
+  animation: progress 0.3s calc(var(--at) + 0.15s) ease-out backwards;
+}
+
+/* The progress stops halfway to a failed step */
+.step:has(+ .failed)::after {
+  background: linear-gradient(var(--line-direction, 90deg), var(--color-accent) 25%, transparent 60%);
+}
+
+/* The story: each step lights up, then its line runs to the next one.
+   --at is when a step starts. */
+.step {
+  --at: 0.1s;
+}
+
+.step:nth-child(2) {
+  --at: 0.5s;
+}
+
+.step:nth-child(3) {
+  --at: 0.9s;
+}
+
+.step:nth-child(4) {
+  --at: 1.3s;
+}
+
+.step:nth-child(n + 5) {
+  --at: 1.7s;
+}
+
+.node {
+  animation: light 0.35s var(--at) ease-out backwards;
+}
+
+.time,
+.event {
+  animation: reveal 0.35s var(--at) ease-out backwards;
+}
+
+/* One ripple when the failure is reached */
+.failed .node::after {
+  content: "";
+  position: absolute;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--color-failed);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  animation: ripple 0.9s calc(var(--at) + 0.2s) ease-out;
+}
+
+@keyframes progress {
+  from {
+    transform: scale(var(--from-x, 0), var(--from-y, 1));
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.3;
+  }
+}
+
+@keyframes ripple {
+  from {
+    opacity: 0.9;
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+/* Narrow container: a list, with the time at the end of each row */
+@container (max-width: 40rem) {
+  .timeline {
+    --gap: var(--space-5);
+
+    grid-auto-flow: row;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+
+  .time {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .event {
+    margin-top: 0;
+  }
+
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    top: calc(50% + var(--node) / 2 + var(--space-1));
+    left: calc((var(--node) - var(--line)) / 2);
+    width: var(--line);
+    height: calc(100% + var(--gap) - var(--node) - 2 * var(--space-1));
+  }
+
+  .step::after {
+    --line-direction: 180deg;
+    --from-x: 1;
+    --from-y: 0;
+  }
+}
+
+/* No movement for people who have turned motion off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .step::after,
+  .node,
+  .time,
+  .event,
+  .failed .node::after {
+    animation: none;
+  }
+}

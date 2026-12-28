@@ -1,0 +1,38 @@
+# PayTrace
+
+Next.js App Router frontend, TypeScript strict mode, normal CSS. Only the login page exists.
+
+@AGENTS.md
+
+Read `DESIGN.md` before building or changing any UI. Read `README.md` for the folder map and error codes, and `DECISIONS.md` before changing
+structure, login or styling.
+
+## Where code goes
+
+- `app/`: routes only, no logic.
+- `features/<name>/`: `components/`, `client/` (browser) and `server/` (server only).
+- `components/`: the design system. Use `Card`, `Button`, `IconButton`, `TextField`, `Alert`,
+  `Timeline`, `Icons`, `Header` and `Logo` instead of writing new versions.
+- `config/env.ts`: the only place that reads `API_URL` and `MOCK_AUTH`.
+- `lib/`: helpers that belong to no feature.
+- Features do not import from `app/` or from each other.
+
+## Rules
+
+- Every page and component follows `DESIGN.md`, including dashboards. The login page is the reference.
+- Start every file in a `server/` folder with `import "server-only"`.
+- Never log the password or token, return the token to the browser, or use localStorage for it.
+- For failures on our side, throw `AppError`. Add a new code to `lib/AppError.ts` and to the
+  table in `README.md`.
+- No Tailwind, Sass, CSS-in-JS, UI kit, state library or auth library.
+- No inline styles or `!important`. Colours only as variables in `app/globals.css`.
+- Each component has its own folder with its CSS Module beside it.
+- Text contrast is at least 4.5:1, and keyboard focus stays visible.
+- Give every function a comment saying what it does, and why where that is not obvious. Update
+  the comment when the code changes.
+
+## Before finishing
+
+- Run `npm run lint`, `npm run typecheck` and `npm run build`.
+- Update `README.md` if files were added, moved or removed, `DESIGN.md` if a shared
+  component or variable changed, and `DECISIONS.md` if a decision changed.

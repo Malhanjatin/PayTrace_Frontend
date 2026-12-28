@@ -1,0 +1,27 @@
+/* Card: the box that content sits in. */
+
+/* Two backgrounds: the surface inside, and a border that is lighter at the top,
+   as if light falls on the card from above */
+.card {
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    var(--gradient-panel) padding-box,
+    var(--gradient-edge) border-box;
+}
+
+.compact {
+  padding: var(--space-5);
+}
+
+.panel {
+  padding: var(--card-padding);
+  box-shadow: var(--shadow-card);
+}
+
+/* Tablet and phone: less padding */
+@media (width < 900px) {
+  .panel {
+    padding: var(--space-5);
+  }
+}

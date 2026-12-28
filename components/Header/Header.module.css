@@ -1,0 +1,37 @@
+/* Header: the bar at the top of every page, with a thin line below it. */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tagline {
+  color: var(--color-text);
+  font-size: var(--text-md);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* The same gradient italic as the headline accent, in a small size */
+.accent {
+  /* Room for the slanted end and the tails of letters, which would be cut off */
+  padding: 0 0.1em 0.15em 0;
+  background: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-size: 1.5em;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+/* Phone: only the logo */
+@media (max-width: 40rem) {
+  .tagline {
+    display: none;
+  }
+}

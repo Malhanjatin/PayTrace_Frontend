@@ -1,0 +1,202 @@
+/* AiExplanation: a heading joined to the failed step above, and two short answers. */
+
+.explanation {
+  /* The same circle size as in Timeline, so the line meets both */
+  --node: 1.75rem;
+
+  margin-top: var(--space-5);
+}
+
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* The same shape as a timeline step, because it is the next stop on the line */
+.spark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+}
+
+.spark svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.heading {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* The line from the failed step: down from the last of four columns, round a
+   corner, and left to the heading. The right margin is a quarter of the width,
+   less the timeline's gap and half a circle, so it starts under that step. */
+.link {
+  position: relative;
+  flex: 1;
+  align-self: stretch;
+  margin-right: calc(25% - var(--space-3) - var(--node) / 2 - 1px);
+}
+
+.link::before,
+.link::after {
+  content: "";
+  position: absolute;
+  bottom: 50%;
+}
+
+/* The part going down, with the corner */
+.link::before {
+  right: 0;
+  width: var(--space-3);
+  height: 2.125rem;
+  border: solid var(--color-failed);
+  border-width: 0 2px 2px 0;
+  border-bottom-right-radius: var(--radius-md);
+  transform-origin: top;
+  animation: grow-down 0.15s 1.5s ease-in backwards;
+}
+
+/* The part going left */
+.link::after {
+  right: var(--space-3);
+  left: 0;
+  height: 2px;
+  background: linear-gradient(270deg, var(--color-failed), var(--color-accent));
+  transform-origin: right;
+  animation: grow-left 0.35s 1.65s ease-out backwards;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+}
+
+.details dd {
+  margin-top: var(--space-1);
+  text-wrap: pretty;
+}
+
+/* The root cause: orange label like the failed step, quiet text */
+.cause {
+  padding-block: var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.cause dt {
+  color: var(--color-failed);
+  font-weight: 500;
+}
+
+/* The next step: a raised box with brighter text, so the eye lands here */
+.action {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-raised);
+  font-weight: 500;
+}
+
+.action dt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent);
+}
+
+.action dt svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* The end of the story that Timeline starts: the line above runs here from the
+   failed step, then the answers light up. */
+.spark,
+.heading {
+  animation: appear 0.35s 1.85s ease-out backwards;
+}
+
+.cause {
+  animation: appear 0.4s 2s ease-out backwards;
+}
+
+.action {
+  animation: appear 0.4s 2.15s ease-out backwards;
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow-left {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Starts faint, not hidden, so the card never looks empty */
+@keyframes appear {
+  from {
+    opacity: 0.2;
+    transform: translateY(0.375rem);
+  }
+}
+
+/* Narrow side panel: the timeline is a list, so the line goes straight down */
+@container (max-width: 40rem) {
+  /* Not display: none. Chrome then freezes the line on its first frame, so it never
+     appears on wide screens either. */
+  .link {
+    visibility: hidden;
+  }
+
+  .header::before {
+    content: "";
+    position: absolute;
+    bottom: calc(100% + var(--space-1));
+    left: calc(var(--node) / 2 - 1px);
+    width: 2px;
+    height: calc(var(--space-5) - 2 * var(--space-1));
+    border-radius: var(--radius-full);
+    background: linear-gradient(var(--color-failed), var(--color-accent));
+  }
+}
+
+/* Narrower still: one answer under the other */
+@container (max-width: 32rem) {
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .cause {
+    padding-block: 0;
+  }
+}
+
+/* No movement for people who have turned motion off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .link::before,
+  .link::after,
+  .spark,
+  .heading,
+  .cause,
+  .action {
+    animation: none;
+  }
+}

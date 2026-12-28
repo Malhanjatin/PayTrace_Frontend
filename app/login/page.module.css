@@ -1,0 +1,40 @@
+/* Layout of the /login page: side panel and form in two columns, or one column on small screens. */
+
+.page {
+  display: grid;
+  /* Space under the header follows the screen height, within limits */
+  gap: clamp(2rem, 6vh, 4rem);
+  max-width: var(--page-width);
+  margin-inline: auto;
+  padding: var(--space-5) var(--page-padding) var(--space-7);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(23rem, 36vw, 27.5rem);
+  align-items: center;
+  gap: clamp(2.5rem, 5.5vw, 6rem);
+}
+
+/* The form comes first in the HTML, and sits on the right on wide screens. */
+.form {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Tablet and phone: one column with the form first */
+@media (width < 900px) {
+  .page {
+    gap: var(--space-6);
+    padding-block: var(--space-4) var(--space-7);
+  }
+
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+  }
+
+  .form {
+    grid-column: 1;
+  }
+}

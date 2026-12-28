@@ -1,0 +1,30 @@
+/* IconButton: a 44px square button with only an icon. */
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.button:hover {
+  color: var(--color-text);
+}
+
+/* Drawn inside the button, so it stays within a text field */
+.button:focus-visible {
+  outline-offset: -4px;
+}
+
+/* No movement for people who have turned motion off in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

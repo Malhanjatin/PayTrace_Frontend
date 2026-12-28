@@ -1,0 +1,154 @@
+# Frontend decisions
+
+Why the PayTrace frontend is built the way it is. The [README](README.md) covers what each
+file does. When a decision changes, update its entry here and say why.
+
+## Structure
+
+### 1. Code is grouped by feature
+
+Everything about signing in is in `features/auth/`. With one folder per file type, a single
+login bug would mean searching several folders. A new feature gets its own folder, such as
+`features/orders/`.
+
+**Rule:** features do not import from `app/` or from each other. Code that two features need
+moves to `components/`, `config/` or `lib/`.
+
+### 2. Browser and server code are in separate folders
+
+`client/` runs in the browser and `server/` never does. Files in `server/` import
+`server-only`, which makes the build fail if browser code uses them. This protects the token.
+
+### 3. `app/` contains only routes
+
+Next.js turns folders in `app/` into URLs. Keeping logic out of them means it can be moved or
+reused without changing a URL. `app/` is at the top level, not in `src/`, because the project
+brief named `app/globals.css` and `app/icon.svg`.
+
+## Login and security
+
+### 4. The browser never calls FastAPI directly
+
+The form calls our own `/api/login`, which calls FastAPI. This keeps the token and `API_URL`
+out of browser code. The cost is one extra step on each login.
+
+### 5. The token is stored in an httpOnly cookie
+
+Any script on the page can read `localStorage`. An httpOnly cookie cannot be read by scripts.
+It is also SameSite=Lax, Secure in production, and expires with the token.
+
+### 6. The login route accepts only JSON
+
+Another website can make a browser submit a plain form to us, but not JSON without our
+permission. The cost is that login does not work without JavaScript.
+
+### 7. Login errors never say which field was wrong
+
+Saying "unknown email" would let someone find out who has an account. FastAPI's 422 answer
+shows the same message as 401.
+
+### 8. Mock mode cannot run in production
+
+FastAPI is not ready, so `MOCK_AUTH=true` provides fake accounts. In production they would let
+anyone in, so the check runs at startup and again on every login. The server process stays up
+but answers every request with a 500.
+
+### 9. Each server failure has its own code
+
+Users see one simple message, while the log says exactly what broke. Unexpected errors are
+logged by type only, because their text could contain user input.
+
+## Design
+
+### 10. Normal CSS with variables and CSS Modules
+
+Required by the project brief. Colours, fonts, spacing and radius are variables in
+`app/globals.css`, so the look can be changed in one place. Class names in a CSS Module cannot
+clash with another component. The only colours outside `globals.css` are in `app/icon.svg`,
+because an icon file cannot read them.
+
+### 11. How the reference image became a login page
+
+The first version followed the image closely: centred headline, large time tiles and separate
+event cards. Decision 20 later simplified it. The dark background, the gradient italic line, the
+four-step line that stops at the failure, and the blue button still come from the image.
+
+### 12. Fonts are Inter and Instrument Serif
+
+The image does not name its fonts. These are the closest Google Fonts found. `next/font` serves
+them from our own site.
+
+### 13. Colours are chosen for contrast first
+
+The image's purple had a contrast of about 4.1:1, below the required 4.5:1, so it was lightened.
+Failure is never shown by colour alone: the failed step also has a cross and says "failed".
+
+### 14. The form comes first in the HTML
+
+Phones and screen readers reach it first. On wide screens CSS places it on the right.
+
+### 15. No form, state or UI library
+
+One form with two fields does not need one. React state and refs are enough. Reconsider this if
+several larger forms are added.
+
+### 16. The AI explanation is a fixed example
+
+The side panel shows what PayTrace does: follow the payment, then have AI explain why it stopped
+and what to do next. It explains the example order, so visitors see the result and not just a
+claim. No AI runs on the login page.
+
+### 17. The logo is a P drawn as a payment's path
+
+The first mark, a line with three dots, looked too simple. The P keeps its idea: two solid dots
+and an open ring where the payment stopped. The path draws itself once when the page loads, and a
+light runs along it on hover. It does not loop by itself, because movement that never stops
+distracts people from signing in. The same drawing, without animation, is in `app/icon.svg`.
+
+The header says who PayTrace is for. It has no menu, because there are no pages to link to yet.
+
+### 18. The page is one column below 900px, with the form first
+
+People open this page to sign in, so on phones the form comes before the product story.
+Labels stay visible above the fields, because a placeholder disappears when typing starts.
+
+### 19. One design system for the whole frontend
+
+The login page's card, button, field and message styles were moved to `components/`, so the
+dashboard and later pages share them. Before, each new page would have needed a copy, and copies
+drift apart. `npm run lint` also runs a design check, because written rules are easy to miss.
+A small script does this so that no extra package is needed.
+
+`Timeline` joined them in decision 20.
+
+### 20. The login page was simplified
+
+| Problem | Change |
+| --- | --- |
+| Centred headline above left-aligned cards and form | Everything starts on the left edge |
+| 8px margin on the left, 48px on the right | Equal margins from `--page-padding` |
+| Content floated in the middle, leaving a gap at the top | A limited gap under the logo |
+| Each step was a tile plus a card, so one order looked like eight boxes | One card holds the whole timeline |
+| Headline size followed the screen, not its column | It follows the column, so sentences do not break |
+| Cause and next step looked the same | The next step has a raised box and brighter text |
+| Glows on tiles and logo | Removed. Depth comes from three surface colours. |
+
+The timeline is now a shared component, because an order page will need it with other steps.
+
+### 21. The order card tells one story
+
+The timeline and the AI explanation were two separate boxes, so nothing showed that one answers
+the other. They are now one card, and a line runs from the failed step to the explanation. On
+load the card plays once, in under three seconds: the payment moves, fails, and is explained.
+This shows what PayTrace does faster than text can. The form never moves, so people can start
+typing at once.
+
+The "Pending" label shows the status the headline talks about.
+
+## Still open
+
+- The AI feature shown on the login page is not built yet.
+- `/dashboard` does not check the session cookie. Do this before it shows real data.
+- There is no sign out.
+- There are no automated tests.
+- The FastAPI connection has only been tested against a small stand-in server.
