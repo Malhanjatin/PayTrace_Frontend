@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs before every push. A failure stops the push.
+set -e
+
+# Must run first: git sends the list of commits on standard input.
+echo "pre-push: looking for secrets in every new commit"
+node scripts/check-secrets.mjs --push
+
+echo "pre-push: checking packages for known security problems"
+npm audit --omit=dev --audit-level=high
+
+echo "pre-push: checking types"
+npm run --silent typecheck

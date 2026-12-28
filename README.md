@@ -40,8 +40,29 @@ Set `MOCK_AUTH=true` in `.env.local` to work without FastAPI, then open http://l
 | `npm run typecheck` | Checks types |
 | `npm run build` | Builds for production |
 | `npm start` | Runs the production build. Set `MOCK_AUTH=false` first. |
+| `npm run check:secrets` | Looks for secrets in all files and the whole git history |
 
 Run lint, typecheck and build before pushing. There are no automated tests yet.
+
+## Security checks before every commit and push
+
+`npm install` turns on the git hooks in `.githooks/`. They need no other setup.
+
+| When | What is checked |
+| --- | --- |
+| `git commit` | Secrets in the changes, then code and design rules |
+| `git push` | Secrets in every new commit, known security problems in packages, then types |
+
+If a check fails, git stops and shows the file and line, but never the secret itself.
+
+- **Real secrets** go in `.env.local`, which git ignores. Never start their name with
+  `NEXT_PUBLIC_`, because Next.js sends those values to the browser.
+- **A secret that was already pushed is leaked**, even if you delete it. Make a new key and cancel
+  the old one first.
+- **A false alarm:** add `secret-scan: allow` in a comment on that line.
+
+`git commit --no-verify` skips the hooks, so also keep secret scanning and push protection on in
+the GitHub repository settings.
 
 ## Folder structure
 
@@ -116,6 +137,8 @@ scripts/          Checks run from the command line
 | `tsconfig.json` | TypeScript settings, strict mode on |
 | `eslint.config.mjs` | Lint rules |
 | `scripts/check-design.mjs` | Fails if a file breaks the design rules |
+| `.githooks/pre-commit`, `.githooks/pre-push` | Checks that git runs before a commit and a push |
+| `scripts/check-secrets.mjs` | Finds passwords, keys and tokens before they reach git |
 | `next.config.ts` | Next.js settings |
 | `.env.example` | Template for `.env.local`, which is never committed |
 | `AGENTS.md` | Written by Next.js for coding assistants |
@@ -152,4 +175,3 @@ The mock account `down@paytrace.test` shows the same message on purpose and logs
 | Wrong message above the fields | `features/auth/client/requestLogin.ts` |
 | Colour, font or spacing | `app/globals.css`, then the component's CSS Module |
 | Columns or page layout | `app/login/page.module.css` |
-# PayTrace_Frontend

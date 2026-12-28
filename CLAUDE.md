@@ -21,6 +21,8 @@ structure, login or styling.
 
 - Every page and component follows `DESIGN.md`, including dashboards. The login page is the reference.
 - Start every file in a `server/` folder with `import "server-only"`.
+- Never put a real password, key or token in any file that git tracks. Never use `--no-verify`,
+  and use `secret-scan: allow` only for made-up values.
 - Never log the password or token, return the token to the browser, or use localStorage for it.
 - For failures on our side, throw `AppError`. Add a new code to `lib/AppError.ts` and to the
   table in `README.md`.

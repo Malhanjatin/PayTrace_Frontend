@@ -145,6 +145,16 @@ typing at once.
 
 The "Pending" label shows the status the headline talks about.
 
+### 22. Git hooks stop secrets, without an extra package
+
+The repository is public, so a pushed key is leaked at once. Hooks in `.githooks/` check every
+commit and push, and `npm install` turns them on. A push checks each new commit and not only the
+final files, because a secret that was deleted later can still be read in the history.
+
+The scanner is a small script, so nobody has to install a tool. It knows common key formats,
+including Stripe and Razorpay, and the values in your own `.env.local`. It cannot recognise every
+secret, and hooks can be skipped, so GitHub's push protection should stay on as a second check.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.

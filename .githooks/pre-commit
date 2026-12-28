@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs before every commit. A failure stops the commit.
+set -e
+
+echo "pre-commit: looking for secrets"
+node scripts/check-secrets.mjs --staged
+
+echo "pre-commit: checking code and design rules"
+npm run --silent lint
