@@ -1,8 +1,10 @@
 # PayTrace
 
-Next.js App Router frontend, TypeScript strict mode, normal CSS. Only the login page exists.
+Next.js App Router frontend, TypeScript strict mode, normal CSS. Only the login page and a dashboard placeholder exist.
 
 @AGENTS.md
+
+Read and follow SECURITY.md before changing any code. Never weaken a rule or a security test without asking me first.
 
 Read `DESIGN.md` before building or changing any UI. Read `README.md` for the folder map and error codes, and `DECISIONS.md` before changing
 structure, login or styling.
@@ -14,7 +16,8 @@ structure, login or styling.
 - `components/`: the design system. Use `Card`, `Button`, `IconButton`, `TextField`, `Alert`,
   `Timeline`, `Icons`, `Header` and `Logo` instead of writing new versions.
 - `config/env.ts`: the only place that reads `API_URL` and `MOCK_AUTH`.
-- `lib/`: helpers that belong to no feature.
+- `lib/`: helpers that belong to no feature. Call FastAPI only through `getPrivate` or `callFastApi`.
+- `tests/`: `unit/`, `e2e/` (browser) and `support/`.
 - Features do not import from `app/` or from each other.
 
 ## Rules
@@ -23,6 +26,7 @@ structure, login or styling.
 - Start every file in a `server/` folder with `import "server-only"`.
 - Never put a real password, key or token in any file that git tracks. Never use `--no-verify`,
   and use `secret-scan: allow` only for made-up values.
+- Start every private page, route handler and server action with `await requireSession()`.
 - Never log the password or token, return the token to the browser, or use localStorage for it.
 - For failures on our side, throw `AppError`. Add a new code to `lib/AppError.ts` and to the
   table in `README.md`.
@@ -35,6 +39,6 @@ structure, login or styling.
 
 ## Before finishing
 
-- Run `npm run lint`, `npm run typecheck` and `npm run build`.
+- Run `npm run lint`, `npm run typecheck` and `npm test`, which also builds.
 - Update `README.md` if files were added, moved or removed, `DESIGN.md` if a shared
   component or variable changed, and `DECISIONS.md` if a decision changed.

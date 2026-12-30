@@ -39,13 +39,13 @@ Build new screens from the parts below. Do not copy styles from another componen
 | Component | Use it for |
 | --- | --- |
 | `Card` | Any box of content. `"panel"` for forms and main content, `"compact"` for supporting content. |
-| `Button` | The main action, with an arrow that moves on hover. `loadingText` shows a spinner and blocks clicks. |
+| `Button` | The main action, with an arrow that moves on hover. `loadingText` shows a spinner and blocks clicks. `variant="secondary"` is a small, quiet button for other actions. |
 | `IconButton` | A button with only an icon. `label` is required. |
 | `TextField` | A text input with label, icon and error message |
 | `Alert` | A problem with the whole form or page |
 | `Icons` | All line icons. Add new ones here, on the same 24 by 24 grid. |
 | `Timeline` | The events of one order. Takes any number of steps, and turns into a list when narrow. |
-| `Header` | The bar at the top of every page, with the logo |
+| `Header` | The bar at the top of every page, with the logo. Put a button inside it to show it on the right. |
 | `Logo` | The logo and name. Already inside `Header`. |
 
 `Timeline` and the headline respond to their container. Put `container-type: inline-size` on the

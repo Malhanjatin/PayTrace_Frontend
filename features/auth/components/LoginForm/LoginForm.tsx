@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
 import { Alert } from "@/components/Alert/Alert";
 import { Button } from "@/components/Button/Button";
@@ -9,6 +8,7 @@ import { IconButton } from "@/components/IconButton/IconButton";
 import { EyeIcon, LockIcon, MailIcon } from "@/components/Icons/Icons";
 import { TextField } from "@/components/TextField/TextField";
 import { requestLogin } from "../../client/requestLogin";
+import { leaveSession } from "../../client/sessionChange";
 import { validateCredentials, type FieldErrors } from "../../client/validateCredentials";
 import styles from "./LoginForm.module.css";
 
@@ -22,7 +22,6 @@ import styles from "./LoginForm.module.css";
  * filled in by a password manager before React has loaded is not lost.
  */
 export function LoginForm() {
-  const router = useRouter();
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   // True while a login is being sent. Used to block a second submit.
@@ -64,8 +63,8 @@ export function LoginForm() {
     const error = await requestLogin(credentials);
     if (error === null) {
       // Stay in the sending state until the dashboard replaces this page.
-      // replace() means the Back button does not return to the login form.
-      router.replace("/dashboard");
+      // The address is always the same, so a link such as /login?next=... cannot change it.
+      leaveSession("/dashboard");
       return;
     }
 

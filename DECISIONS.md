@@ -50,8 +50,8 @@ shows the same message as 401.
 ### 8. Mock mode cannot run in production
 
 FastAPI is not ready, so `MOCK_AUTH=true` provides fake accounts. In production they would let
-anyone in, so the check runs at startup and again on every login. The server process stays up
-but answers every request with a 500.
+anyone in, so the check runs at startup and again on every login. In production the server
+stops at once. It used to stay up and answer with a 500, which is easier to miss.
 
 ### 9. Each server failure has its own code
 
@@ -155,10 +155,38 @@ The scanner is a small script, so nobody has to install a tool. It knows common 
 including Stripe and Razorpay, and the values in your own `.env.local`. It cannot recognise every
 secret, and hooks can be skipped, so GitHub's push protection should stay on as a second check.
 
+## Security
+
+The rules are in [SECURITY.md](SECURITY.md). These are the choices made to follow them.
+
+### 23. Each private page asks FastAPI who is signed in
+
+A cookie can be expired or invented, so finding one proves nothing. `requireSession` sends the token
+to FastAPI and trusts only the answer. The cost is one more request for each page. The check is in
+the page, because Next.js does not run a layout again when moving between its pages.
+
+### 24. Pages are built for every request
+
+The Content-Security-Policy needs a new nonce in each page, so no page can be prepared ahead of time.
+The login page loads slightly slower, and injected scripts do not run.
+
+### 25. Signing in and out loads the whole page
+
+The Next.js router keeps earlier pages in memory, where the next user could see them. A full load
+empties that memory. Other open tabs reload too.
+
+### 26. Another company's data looks like missing data
+
+`getPrivate` turns 403 into "not found". Otherwise the answer would reveal that the order exists.
+
+### 27. Unit tests use Node's own test runner
+
+Vitest was tried first. The version that works on Node 21 brought in two critical security problems,
+and the fixed one needs a newer Node. Node's runner needs no package, only the small loader in
+`tests/support/register.cjs`. Playwright is the only package added for tests.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.
-- `/dashboard` does not check the session cookie. Do this before it shows real data.
-- There is no sign out.
-- There are no automated tests.
-- The FastAPI connection has only been tested against a small stand-in server.
+- The FastAPI connection has only been tested against a made-up server.
+- The gaps listed at the end of SECURITY.md.

@@ -1,0 +1,92 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- Both test runners can load this format. */
+
+/**
+ * A made-up FastAPI for the tests, with two shops. All of its data is invented.
+ *
+ * It decides who may see an order by the token, which is how the real FastAPI
+ * must work. It cannot prove that the real one does.
+ *
+ *   node tests/support/mockFastApi.cjs <port>
+ */
+const { randomUUID } = require("node:crypto");
+const { createServer } = require("node:http");
+
+/** Every account uses this password. It opens nothing but this file. */
+const PASSWORD = "made up password";
+
+/** What a careless backend could send with an error. None of it may reach the browser. */
+const INTERNAL_DETAILS =
+  'Traceback: File "/srv/fastapi/db.py", SELECT * FROM payments, postgres.internal.example:5432';
+
+const ACCOUNTS = {
+  "ana@shop-a.test": { shop: "a", company_name: "Shop A" },
+  "ben@shop-b.test": { shop: "b", company_name: "Shop B" },
+  "script@hostile.test": { shop: "c", company_name: "<script>alert(1)</script>" },
+  "image@hostile.test": { shop: "d", company_name: "<img src=x onerror=alert(1)>" },
+  "broken@shop-a.test": { shop: "a", company_name: "Shop A", broken: true },
+};
+
+/** Private data by path, and the shop that owns it. */
+const PRIVATE_DATA = {
+  "/api/v1/orders/A-1001": { shop: "a", body: { id: "A-1001", webhook_error: "Shop A private error" } },
+  "/api/v1/reports/A-1001": { shop: "a", body: { order_id: "A-1001", text: "Shop A private report" } },
+  "/api/v1/orders/B-2001": { shop: "b", body: { id: "B-2001", webhook_error: "Shop B private error" } },
+};
+
+/** Collects a request body as text. */
+async function readBody(request) {
+  let text = "";
+  for await (const chunk of request) text += chunk;
+  return text;
+}
+
+/**
+ * Creates the server without starting it.
+ *
+ * @returns The server, and "requests": every request it received, for tests to inspect.
+ */
+function createMockFastApi() {
+  const sessions = new Map();
+  const requests = [];
+
+  /** Works out the status and body for one request. */
+  async function answer(request) {
+    const { method, url, headers } = request;
+    requests.push({ method, url, headers });
+
+    if (method === "POST" && url === "/api/v1/auth/login") {
+      const { email, password } = JSON.parse(await readBody(request));
+      if (email === "crash@shop-a.test") return [500, { detail: INTERNAL_DETAILS }];
+      const account = ACCOUNTS[email];
+      if (!account || password !== PASSWORD) return [401, { detail: "wrong" }];
+      const id = randomUUID();
+      sessions.set(id, { ...account, email });
+      return [200, { access_token: id, expires_in: 3600 }];
+    }
+
+    if (method !== "GET") return [405, { detail: "method" }];
+    const session = sessions.get(headers.authorization?.replace(/^Bearer /, ""));
+    if (!session) return [401, { detail: "no session" }];
+    if (url === "/api/v1/auth/me") {
+      if (session.broken) return [500, { detail: INTERNAL_DETAILS }];
+      return [200, { email: session.email, company_name: session.company_name }];
+    }
+    const item = PRIVATE_DATA[url];
+    return item?.shop === session.shop ? [200, item.body] : [404, { detail: "not found" }];
+  }
+
+  const server = createServer(async (request, response) => {
+    if (request.url === "/ready") return response.end("ready");
+    const [status, body] = await answer(request);
+    response.writeHead(status, { "Content-Type": "application/json" });
+    response.end(JSON.stringify(body));
+  });
+  return { server, requests };
+}
+
+module.exports = { createMockFastApi };
+
+// True when this file is started by itself and not loaded by a test.
+if (require.main === module) {
+  createMockFastApi().server.listen(Number(process.argv[2]), "127.0.0.1");
+}

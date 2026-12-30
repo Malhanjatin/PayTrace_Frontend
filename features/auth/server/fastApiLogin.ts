@@ -1,11 +1,8 @@
 import "server-only";
-import { getApiUrl } from "@/config/env";
 import { AppError } from "@/lib/AppError";
+import { callFastApi } from "@/lib/callFastApi";
 import type { Credentials } from "../types";
 import type { AuthResult } from "./authResult";
-
-/** How long to wait for FastAPI before giving up. */
-const TIMEOUT_SECONDS = 10;
 
 /**
  * Asks FastAPI whether the login is correct and turns its answer into an AuthResult.
@@ -16,8 +13,12 @@ const TIMEOUT_SECONDS = 10;
  * @throws AppError FASTAPI_BAD_RESPONSE if a 200 answer has no usable token.
  * @throws AppError from callFastApi if no answer arrives at all.
  */
-export async function fastApiLogin(credentials: Credentials): Promise<AuthResult> {
-  const response = await callFastApi(credentials);
+export async function fastApiLogin({ email, password }: Credentials): Promise<AuthResult> {
+  const response = await callFastApi("/api/v1/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password }),
+  });
 
   // 422 is FastAPI's answer to input it will not accept, so it is not a valid login either.
   if (response.status === 401 || response.status === 422) {
@@ -33,34 +34,6 @@ export async function fastApiLogin(credentials: Credentials): Promise<AuthResult
     throw new AppError("FASTAPI_BAD_RESPONSE", "Expected { access_token, expires_in }.");
   }
   return { ok: true, token: body.access_token, expiresIn: body.expires_in };
-}
-
-/**
- * Sends POST {API_URL}/api/v1/auth/login and returns the raw response.
- * The answer is never cached. Redirects are refused, so the password cannot be
- * forwarded to another address.
- *
- * @throws AppError CONFIG_API_URL_MISSING if API_URL is not set.
- * @throws AppError FASTAPI_TIMEOUT if FastAPI is too slow.
- * @throws AppError FASTAPI_UNREACHABLE if the connection fails.
- */
-async function callFastApi({ email, password }: Credentials): Promise<Response> {
-  const url = `${getApiUrl()}/api/v1/auth/login`;
-  try {
-    return await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-      cache: "no-store",
-      redirect: "error",
-      signal: AbortSignal.timeout(TIMEOUT_SECONDS * 1000),
-    });
-  } catch (error) {
-    if (error instanceof Error && error.name === "TimeoutError") {
-      throw new AppError("FASTAPI_TIMEOUT", `No answer within ${TIMEOUT_SECONDS} seconds.`);
-    }
-    throw new AppError("FASTAPI_UNREACHABLE", "Could not connect to API_URL.");
-  }
 }
 
 /**

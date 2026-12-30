@@ -1,0 +1,12 @@
+/* LogoutButton: the button with its error message to the left. */
+
+.logout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.error {
+  color: var(--color-error);
+  font-size: var(--text-sm);
+}

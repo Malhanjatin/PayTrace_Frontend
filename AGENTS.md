@@ -1,3 +1,5 @@
+Read and follow SECURITY.md before changing any code. Never weaken a rule or a security test without asking me first.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

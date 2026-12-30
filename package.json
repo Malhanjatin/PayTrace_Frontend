@@ -8,6 +8,9 @@
     "start": "next start",
     "lint": "eslint . && node scripts/check-design.mjs",
     "typecheck": "next typegen && tsc --noEmit",
+    "test": "npm run test:unit && npm run build && npm run test:e2e",
+    "test:unit": "node --require ./tests/support/register.cjs --test tests/unit/*.test.ts tests/unit/*.test.tsx",
+    "test:e2e": "playwright test",
     "check:secrets": "node scripts/check-secrets.mjs",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },
@@ -18,6 +21,7 @@
     "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

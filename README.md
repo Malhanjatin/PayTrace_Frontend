@@ -2,11 +2,11 @@
 
 PayTrace helps company support and engineering teams find out why a paid order is stuck.
 
-Only the login page exists so far. `/dashboard` is a placeholder and is not protected yet:
-anyone can open it without signing in.
+Only the login page exists so far. `/dashboard` is a placeholder that needs a login.
 
 - [DESIGN.md](DESIGN.md) describes the design every page uses, and the parts to build with.
 - [DECISIONS.md](DECISIONS.md) explains why the frontend is built this way.
+- [SECURITY.md](SECURITY.md) holds the security rules, how each is checked, and the known gaps.
 - [CLAUDE.md](CLAUDE.md) holds the rules Claude Code follows in this project.
 
 ## Run it
@@ -38,11 +38,14 @@ Set `MOCK_AUTH=true` in `.env.local` to work without FastAPI, then open http://l
 | `npm run dev` | Starts the development server |
 | `npm run lint` | Checks code rules, and design rules with `scripts/check-design.mjs` |
 | `npm run typecheck` | Checks types |
+| `npm test` | Runs the unit tests, builds, then runs the browser tests. Needs Google Chrome. |
+| `npm run test:unit` | Only the unit tests |
+| `npm run test:e2e` | Only the browser tests, against the last build |
 | `npm run build` | Builds for production |
-| `npm start` | Runs the production build. Set `MOCK_AUTH=false` first. |
+| `npm start` | Runs the production build. Set `MOCK_AUTH=false` first, or it stops at once. |
 | `npm run check:secrets` | Looks for secrets in all files and the whole git history |
 
-Run lint, typecheck and build before pushing. There are no automated tests yet.
+Run lint, typecheck and test before pushing. The tests use made-up data and only this computer.
 
 ## Security checks before every commit and push
 
@@ -61,6 +64,10 @@ If a check fails, git stops and shows the file and line, but never the secret it
   the old one first.
 - **A false alarm:** add `secret-scan: allow` in a comment on that line.
 
+GitHub runs `.github/workflows/checks.yml` on every push and pull request: types, lint, tests,
+build, packages and secrets. To block a merge when it fails, make its two jobs required in the
+branch rules of the repository.
+
 `git commit --no-verify` skips the hooks, so also keep secret scanning and push protection on in
 the GitHub repository settings.
 
@@ -76,6 +83,7 @@ components/       The design system: UI used by every feature
 config/           Environment variables
 lib/              Helpers that belong to no feature
 scripts/          Checks run from the command line
+tests/            Unit tests, browser tests and a made-up FastAPI
 ```
 
 ## What each file does
@@ -87,9 +95,11 @@ scripts/          Checks run from the command line
 | `page.tsx` | `/` sends visitors to `/login` |
 | `login/page.tsx` | `/login` places the logo, form and side panel |
 | `login/page.module.css` | Two columns on wide screens, one on small screens |
-| `dashboard/layout.tsx` | Frame around every dashboard page: logo, width and spacing |
-| `dashboard/page.tsx` | `/dashboard` placeholder |
+| `dashboard/layout.tsx` | Frame around every dashboard page: logo, sign out, width and spacing |
+| `dashboard/page.tsx` | `/dashboard` placeholder. Needs a login. |
 | `api/login/route.ts` | `POST /api/login`, the address the form calls |
+| `api/logout/route.ts` | `POST /api/logout`, removes the session cookie |
+| `not-found.tsx` | Page for addresses that do not exist |
 | `layout.tsx` | HTML shell and fonts |
 | `globals.css` | All colours, fonts, sizes, spacing and radius, plus resets |
 | `icon.svg` | Browser tab icon |
@@ -101,13 +111,17 @@ scripts/          Checks run from the command line
 | `components/LoginForm/` | The sign-in form: fields, show/hide password, button and error messages |
 | `components/LoginSidePanel/` | Headline, summary and the example order |
 | `components/AiExplanation/` | Example AI explanation, joined to the failed step by a line. Fixed text, no AI runs here. |
+| `components/LogoutButton/` | Signs out, or says that it failed |
+| `components/SessionGuard/` | Reloads old pages after someone signs in or out |
 | `client/validateCredentials.ts` | Checks the fields and gives the message under each |
 | `client/requestLogin.ts` | Calls `/api/login` and picks the message for each status |
+| `client/requestLogout.ts` | Calls `/api/logout` |
+| `client/sessionChange.ts` | Full page load after signing in or out, and tells other tabs |
+| `server/requireSession.ts` | Session check that every private page calls first |
 | `server/parseCredentials.ts` | Checks the incoming request |
 | `server/authenticate.ts` | Chooses FastAPI or the mock |
 | `server/fastApiLogin.ts` | Calls FastAPI and checks its answer |
 | `server/mockLogin.ts` | Fake accounts for development |
-| `server/sessionCookie.ts` | Stores the token in an httpOnly cookie |
 | `server/authResult.ts` | Type returned by both login methods |
 | `types.ts` | Types used by both browser and server |
 
@@ -127,7 +141,12 @@ scripts/          Checks run from the command line
 | `config/env.ts` | Reads `API_URL` and `MOCK_AUTH` |
 | `lib/AppError.ts` | Error class and the list of error codes |
 | `lib/logError.ts` | Writes one line to the server log |
-| `instrumentation.ts` | Startup check that mock mode is off in production |
+| `lib/sessionCookie.ts` | Sets, reads and removes the httpOnly cookie with the token |
+| `lib/callFastApi.ts` | The only place that contacts FastAPI |
+| `lib/getPrivate.ts` | Reads private data as the signed-in user |
+| `lib/isSameOrigin.ts` | Says whether a request came from our own pages |
+| `proxy.ts` | Runs before every request: Origin check and Content-Security-Policy |
+| `instrumentation.ts` | Stops the server if mock mode is on in production |
 
 ### Setup
 
@@ -135,11 +154,15 @@ scripts/          Checks run from the command line
 | --- | --- |
 | `package.json`, `package-lock.json` | Commands and exact package versions |
 | `tsconfig.json` | TypeScript settings, strict mode on |
-| `eslint.config.mjs` | Lint rules |
+| `eslint.config.mjs` | Lint rules, including security rules |
+| `playwright.config.ts` | Settings for the browser tests |
+| `tests/support/register.cjs` | Lets Node run the TypeScript unit tests |
+| `tests/support/mockFastApi.cjs` | Made-up FastAPI with two shops |
+| `.github/workflows/checks.yml` | Checks that GitHub runs on every change |
 | `scripts/check-design.mjs` | Fails if a file breaks the design rules |
 | `.githooks/pre-commit`, `.githooks/pre-push` | Checks that git runs before a commit and a push |
 | `scripts/check-secrets.mjs` | Finds passwords, keys and tokens before they reach git |
-| `next.config.ts` | Next.js settings |
+| `next.config.ts` | Next.js settings and the fixed security headers |
 | `.env.example` | Template for `.env.local`, which is never committed |
 | `AGENTS.md` | Written by Next.js for coding assistants |
 
@@ -160,17 +183,19 @@ When the page says "PayTrace is unavailable", look in the server log for a line 
 | Code | Likely cause | Open |
 | --- | --- | --- |
 | `CONFIG_API_URL_MISSING` | `API_URL` is not set | `config/env.ts` |
-| `CONFIG_MOCK_IN_PRODUCTION` | `MOCK_AUTH=true` in production; every request gets a 500 | `config/env.ts` |
-| `FASTAPI_UNREACHABLE` | FastAPI is down or `API_URL` is wrong | `features/auth/server/fastApiLogin.ts` |
-| `FASTAPI_TIMEOUT` | FastAPI took longer than 10 seconds | `features/auth/server/fastApiLogin.ts` |
-| `FASTAPI_BAD_STATUS` | FastAPI answered with an unexpected status | `features/auth/server/fastApiLogin.ts` |
-| `FASTAPI_BAD_RESPONSE` | The answer has no valid `access_token` and `expires_in` | `features/auth/server/fastApiLogin.ts` |
+| `CONFIG_MOCK_IN_PRODUCTION` | `MOCK_AUTH=true` in production; the server stops at startup | `config/env.ts` |
+| `FASTAPI_UNREACHABLE` | FastAPI is down or `API_URL` is wrong | `lib/callFastApi.ts` |
+| `FASTAPI_TIMEOUT` | FastAPI took longer than 10 seconds | `lib/callFastApi.ts` |
+| `FASTAPI_BAD_STATUS` | FastAPI answered with an unexpected status | `fastApiLogin.ts` for a login, `lib/getPrivate.ts` for a page |
+| `FASTAPI_BAD_RESPONSE` | The answer does not have the expected fields | `fastApiLogin.ts` for a login, `requireSession.ts` for a page |
 | `UNEXPECTED` | A bug in our code | `app/api/login/route.ts`, then follow the path above |
 
 The mock account `down@paytrace.test` shows the same message on purpose and logs nothing.
 
 | Problem on the page | Open |
 | --- | --- |
+| Every login or logout gets a 403 | `lib/isSameOrigin.ts`. A load balancer must pass on the original `Host`. |
+| A script or style is blocked | `proxy.ts` |
 | Wrong message under a field | `features/auth/client/validateCredentials.ts` |
 | Wrong message above the fields | `features/auth/client/requestLogin.ts` |
 | Colour, font or spacing | `app/globals.css`, then the component's CSS Module |

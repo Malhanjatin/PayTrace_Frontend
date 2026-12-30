@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
+import { connection } from "next/server";
 import "./globals.css";
 
 /**
@@ -29,9 +30,13 @@ export const metadata: Metadata = {
  * The HTML shell around every page. It loads the global CSS and puts both font
  * variables on <html> so all components can use them.
  *
+ * Every page is built when it is requested and not ahead of time, because the
+ * Content-Security-Policy in proxy.ts needs a new nonce in each page.
+ *
  * @param children The page being shown.
  */
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection();
   return (
     <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
       {/* Browser extensions such as ColorZilla add attributes to <body> before React loads.

@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { authenticate } from "@/features/auth/server/authenticate";
 import { parseCredentials } from "@/features/auth/server/parseCredentials";
-import { setSessionCookie } from "@/features/auth/server/sessionCookie";
 import type { LoginError } from "@/features/auth/types";
+import { isSameOrigin } from "@/lib/isSameOrigin";
 import { logError } from "@/lib/logError";
+import { setSessionCookie } from "@/lib/sessionCookie";
 
 /** The HTTP status for each reason a login can fail. requestLogin.ts turns these into messages. */
 const STATUS: Record<LoginError, number> = {
+  forbidden_origin: 403,
   invalid_request: 400,
   invalid_credentials: 401,
   rate_limited: 429,
@@ -26,9 +28,11 @@ function fail(error: LoginError) {
  * POST /api/login. The browser calls this instead of FastAPI, so the token
  * never reaches browser code.
  *
- * 1. Read and check the email and password.
- * 2. Ask FastAPI, or the mock, whether they are correct.
- * 3. If they are, store the token in an httpOnly cookie and answer { ok: true }.
+ * 1. Refuse requests sent by other websites. proxy.ts checks this too, but a
+ *    route must stay safe if that file's matcher changes.
+ * 2. Read and check the email and password.
+ * 3. Ask FastAPI, or the mock, whether they are correct.
+ * 4. If they are, store the token in an httpOnly cookie and answer { ok: true }.
  *
  * Anything that breaks on our side is logged with its error code, and the
  * browser is only told "unavailable" (503).
@@ -36,6 +40,8 @@ function fail(error: LoginError) {
  * @param request JSON body with { email, password }.
  */
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return fail("forbidden_origin");
+
   const credentials = await parseCredentials(request);
   if (!credentials) return fail("invalid_request");
 
