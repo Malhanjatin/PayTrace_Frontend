@@ -21,6 +21,31 @@ npm run dev
 
 Set `MOCK_AUTH=true` in `.env.local` to work without FastAPI, then open http://localhost:3000.
 
+To use the real backend, set these in `.env.local` and restart `npm run dev`. Leave out `/api/v1`
+and a slash at the end, because the frontend adds the path itself.
+
+```sh
+API_URL=http://localhost:8010
+MOCK_AUTH=false
+```
+
+Then start the backend in the `PayTraceBackend` folder:
+
+```sh
+docker compose up -d --wait
+uv run python -m app --reload
+```
+
+http://localhost:8010/ready shows `{"status":"ok"}` when it is up. There is no sign up, so create an
+account there first:
+
+```sh
+uv run python -m app.cli create-company "Shop A"
+uv run python -m app.cli create-user --company-id <id it printed> --email ana@shop-a.test
+```
+
+This address works only on your own computer. A hosted backend needs its `https://` address.
+
 | Setting | Meaning |
 | --- | --- |
 | `API_URL` | Base URL of FastAPI, such as `http://localhost:8010` |
