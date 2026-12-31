@@ -1,0 +1,7 @@
+/* SignInLink: hidden on the smallest phones, where the menu has the same link. */
+
+@container header (width < 19rem) {
+  .signIn {
+    display: none;
+  }
+}

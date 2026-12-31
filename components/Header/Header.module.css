@@ -1,6 +1,8 @@
 /* Header: the bar at the top of every page, with a thin line below it. */
 
 .header {
+  /* Lets the parts inside respond to the width of the header, not the screen */
+  container: header / inline-size;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -28,6 +30,13 @@
   font-size: 1.5em;
   font-style: italic;
   letter-spacing: -0.01em;
+}
+
+/* With links there is less room, so the tagline goes earlier */
+@container header (width < 74rem) {
+  .withNav .tagline {
+    display: none;
+  }
 }
 
 /* Phone: no tagline */

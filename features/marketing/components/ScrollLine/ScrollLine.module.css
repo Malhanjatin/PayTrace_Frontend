@@ -1,0 +1,185 @@
+/* ScrollLine: one bend of the line that winds down the page. It starts in the middle above its
+   section, goes down the side, and ends in the middle below. The next section continues it on the
+   other side. The line runs only in the page edges and between sections, never behind text. */
+
+.line {
+  --line: 2px;
+  --bend: 1.25rem;
+  --side: calc(var(--page-padding) * -0.55);
+
+  position: absolute;
+  /* The bottom lies on the top of the next part */
+  inset: calc(var(--section-space) / -2) 50% calc(var(--section-space) / -2 - var(--line)) var(--side);
+  pointer-events: none;
+}
+
+/* Phone: the edge is narrow, so the line moves away from the text */
+@media (width < 600px) {
+  .line {
+    --side: calc(var(--page-padding) * -0.7);
+  }
+}
+
+/* Every second part is the mirror image */
+:nth-child(even) > .line {
+  right: var(--side);
+  left: 50%;
+  transform: scaleX(-1);
+}
+
+/* The grey track (::before) under the coloured progress (::after), as in the Timeline.
+   The mask leaves only the padding, which is the line itself. */
+.line::before,
+.line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: var(--line) 0 var(--line) var(--line);
+  border-radius: var(--bend) 0 0 var(--bend);
+  background: var(--color-border);
+  mask:
+    linear-gradient(currentColor, currentColor) content-box exclude,
+    linear-gradient(currentColor, currentColor);
+}
+
+.line::after {
+  background: var(--color-accent);
+}
+
+/* The first part starts at the problem, in orange */
+:first-child > .line::after {
+  background: var(--gradient-brand-down);
+}
+
+/* The glowing dot at the end of the drawn part. Only there while the line moves. */
+.head {
+  position: absolute;
+  z-index: 1;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  box-shadow: 0 0 1rem 0.25rem var(--color-accent);
+  opacity: 0;
+  translate: -50% -50%;
+}
+
+/* Without scroll timelines, or with motion turned off, the whole line is simply there. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The line is drawn up to this far above the bottom of the window. In a tall window 40% would be
+       more than the page has left below the last questions, and their part would never finish. */
+    .line {
+      --above-bottom: min(40vh, 20rem);
+
+      view-timeline: --line-in-view block;
+      view-timeline-inset: calc(100% - var(--above-bottom)) var(--above-bottom);
+    }
+
+    .line::after,
+    .head {
+      animation: draw linear both;
+      animation-timeline: --line-in-view;
+    }
+
+    .head {
+      animation-name: travel;
+    }
+
+    /* The page ends before the last part gets that high, so it finishes just above the footer */
+    :last-child > .line {
+      view-timeline-inset: 0;
+    }
+
+    :last-child > .line::after,
+    :last-child > .line .head {
+      animation-range: entry var(--above-bottom) entry calc(100% + 11rem);
+    }
+  }
+}
+
+/* Across the top, down the side, across the bottom */
+@keyframes draw {
+  0% {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%, 100% var(--bend), 100% var(--bend));
+  }
+
+  15% {
+    clip-path: polygon(100% 0, 0 0, 0 100%, 0 100%, 0 var(--bend), 100% var(--bend));
+  }
+
+  85% {
+    clip-path: polygon(
+      100% 0,
+      0 0,
+      0 100%,
+      0 100%,
+      0 calc(100% - var(--bend)),
+      100% calc(100% - var(--bend))
+    );
+  }
+
+  100% {
+    clip-path: polygon(
+      100% 0,
+      0 0,
+      0 100%,
+      100% 100%,
+      100% calc(100% - var(--bend)),
+      100% calc(100% - var(--bend))
+    );
+  }
+}
+
+/* The same way for the dot, cutting the corners a little to stay on the bends */
+@keyframes travel {
+  0% {
+    top: 1px;
+    left: 100%;
+    opacity: 0;
+  }
+
+  0.1% {
+    opacity: 1;
+  }
+
+  14% {
+    top: 1px;
+    left: var(--bend);
+  }
+
+  15% {
+    top: calc(var(--bend) * 0.3);
+    left: calc(var(--bend) * 0.3);
+  }
+
+  16% {
+    top: var(--bend);
+    left: 1px;
+  }
+
+  84% {
+    top: calc(100% - var(--bend));
+    left: 1px;
+  }
+
+  85% {
+    top: calc(100% - var(--bend) * 0.3);
+    left: calc(var(--bend) * 0.3);
+  }
+
+  86% {
+    top: calc(100% - 1px);
+    left: var(--bend);
+  }
+
+  99.9% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 1px);
+    left: 100%;
+    opacity: 0;
+  }
+}

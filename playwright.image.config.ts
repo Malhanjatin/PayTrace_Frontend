@@ -17,7 +17,7 @@ export default defineConfig({
   ...base,
   testDir: "tests",
   // The other browser tests start "next start" themselves, which the image does not have.
-  testMatch: ["e2e/requests.spec.ts", "e2e/session.spec.ts", "image/*.spec.ts"],
+  testMatch: ["e2e/marketing.spec.ts", "e2e/requests.spec.ts", "e2e/session.spec.ts", "image/*.spec.ts"],
   use: { ...base.use, baseURL: `http://localhost:${APP_PORT}` },
   webServer: [
     {

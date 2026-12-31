@@ -1,0 +1,61 @@
+/* SiteFooter: logo on the left, links on the right, the year below. */
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-7);
+  padding-block: var(--space-6) var(--space-7);
+  border-top: 1px solid var(--color-border);
+}
+
+.text,
+.year,
+.link {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.text {
+  margin-top: var(--space-3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+}
+
+.link {
+  display: block;
+  padding-block: var(--space-2);
+  border-radius: var(--space-1);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--color-text);
+}
+
+.year {
+  flex-basis: 100%;
+}
+
+/* Phone: links high enough for a finger */
+@media (width < 600px) {
+  .links {
+    row-gap: 0;
+  }
+
+  .link {
+    padding-block: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}

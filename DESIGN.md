@@ -40,16 +40,32 @@ Build new screens from the parts below. Do not copy styles from another componen
 | --- | --- |
 | `Card` | Any box of content. `"panel"` for forms and main content, `"compact"` for supporting content. |
 | `Button` | The main action, with an arrow that moves on hover. `loadingText` shows a spinner and blocks clicks. `variant="secondary"` is a small, quiet button for other actions. |
+| `ButtonLink` | A link that looks like `Button`. Use it to go somewhere, and `Button` to do something. |
 | `IconButton` | A button with only an icon. `label` is required. |
 | `TextField` | A text input with label, icon and error message |
 | `Alert` | A problem with the whole form or page |
 | `Icons` | All line icons. Add new ones here, on the same 24 by 24 grid. |
 | `Timeline` | The events of one order. Takes any number of steps, and turns into a list when narrow. |
-| `Header` | The bar at the top of every page, with the logo. Put a button inside it to show it on the right. |
-| `Logo` | The logo and name. Already inside `Header`. |
+| `Header` | The bar at the top of every page, with the logo. Put a button inside it to show it on the right, and links in `nav`. `logoHref` makes the logo a link. |
+| `Logo` | The logo and name. Already inside `Header`. With `href` it is a link that loads the page again. |
 
 `Timeline` and the headline respond to their container. Put `container-type: inline-size` on the
 element around them, as `LoginSidePanel.module.css` does.
+
+## Public page
+
+The sections below the sign-in form are in `features/marketing/components/`. Each one is a `Section`,
+which sets the heading and the space to the header.
+
+- Cards in a grid are `--space-5` apart, and `--space-4` below 900px.
+- `--section-space` is the space between sections, and `--text-section` the size of their headings.
+- Orange icons are only for problems. Purple is for solutions, steps and links.
+- Neighbouring sections look different: cards, a grid beside the heading, a line of steps, plain text.
+- `--header-height` must match the real height of the header, because it keeps headings clear of it.
+
+- The header link of the section being read is marked with a line that ends in a dot.
+- `ScrollLine` winds down the page and draws itself while scrolling. It stays in the page edges and
+  between sections, never behind text. It is orange at the problem and purple after it.
 
 ## Example
 
@@ -79,4 +95,5 @@ These need a person to check:
 - Text contrast is at least 4.5:1, and keyboard focus is visible.
 - The page works from 320px wide, in one column below 900px where columns would be cramped.
 - Movement is 150ms and turned off for people who prefer reduced motion. Longer animation is only
-  for the logo and the timeline, and it stops by itself within 5 seconds.
+  for the logo and the timeline, and it stops by itself within 5 seconds. The scroll line moves only
+  while the visitor scrolls, and the line under a header link takes 250ms.

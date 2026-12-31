@@ -1,0 +1,113 @@
+/* HowItWorksSection: four steps on a line, and a panel below. */
+
+.steps {
+  --node: 2.5rem;
+  --line: 2px;
+  --gap: var(--space-5);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin-bottom: var(--space-7);
+}
+
+.step {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.number {
+  display: grid;
+  place-items: center;
+  width: var(--node);
+  height: var(--node);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-tint);
+  color: var(--color-text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The line to the next step, from circle to circle */
+.step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc((var(--node) - var(--line)) / 2);
+  left: calc(var(--node) + var(--space-2));
+  width: calc(100% + var(--gap) - var(--node) - 2 * var(--space-2));
+  height: var(--line);
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.text {
+  max-width: 17rem;
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.never {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+}
+
+.item {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* As high as one line of text, so it stays beside the first line when the text wraps */
+.item svg {
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+/* Tablet and phone: the steps go down, and so does the line */
+@media (width < 900px) {
+  .steps {
+    --gap: var(--space-6);
+
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: var(--space-6);
+  }
+
+  .step {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .text {
+    max-width: none;
+  }
+
+  .step:not(:last-child)::after {
+    top: calc(var(--node) + var(--space-2));
+    left: calc((var(--node) - var(--line)) / 2);
+    width: var(--line);
+    height: calc(100% + var(--gap) - var(--node) - 2 * var(--space-2));
+  }
+
+  .list {
+    display: grid;
+  }
+}
