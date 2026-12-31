@@ -126,6 +126,20 @@ test("a section link adds one step to the history and keeps the page loaded", as
   await expect(page.locator("body[data-old]")).toHaveCount(1);
 });
 
+test("Back and Forward work while the page still glides", async ({ page }) => {
+  await page.goto("/login");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Help" }).click();
+  // Half-way: the glide goes on for much longer than this.
+  await page.waitForFunction(() => window.scrollY > 800);
+  await page.goBack();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).toHaveURL("/login");
+  await page.goForward();
+  await expectClearOfHeader(page, LINKS.Help);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL("/help");
+});
+
 test("a reload stays at the section, and unknown addresses are not found", async ({ page, request }) => {
   await page.goto("/how-it-works");
   await expect(page).toHaveURL("/how-it-works");
