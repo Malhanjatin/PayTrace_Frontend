@@ -69,6 +69,9 @@ user's own token and handles a 404 correctly.
 | Visitor's address and proxy secret | `getClientAddress.ts`, `fastApiLogin.ts`, `config/env.ts` | `getClientAddress.test.ts`, `fastApiLogin.test.ts`, `visitorAddress.spec.ts` |
 | Browser headers | `proxy.ts`, `next.config.ts` | `requests.spec.ts` |
 | Secrets in browser code, source maps, mock mode | `config/env.ts`, `instrumentation.ts` | `build.spec.ts`, `env.test.ts` |
+| Docker image | `Dockerfile`, `.dockerignore` | `image.spec.ts`, `scripts/scan-image.sh` |
+| Only tested, approved builds go live | `gate` in `checks.yml`, `release.yml`, `scripts/check-release.sh` | `pipeline.test.ts` |
+| Mistakes in our own code | Lint, CodeQL | `checks.yml`, `scripts/check-sarif.mjs` |
 | Secrets in git, packages | `.githooks/`, `scripts/check-secrets.mjs` | `.github/workflows/checks.yml` |
 
 Not built yet, so not tested in a browser: order pages, webhook errors, AI reports, documents,

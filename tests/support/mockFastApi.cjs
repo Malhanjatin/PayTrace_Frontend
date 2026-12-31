@@ -8,7 +8,7 @@
  * It decides who may see an order by the token, which is how the real FastAPI
  * must work. It cannot prove that the real one does.
  *
- *   node tests/support/mockFastApi.cjs <port>
+ *   node tests/support/mockFastApi.cjs <port> [address]
  */
 const { randomBytes } = require("node:crypto");
 const { createServer } = require("node:http");
@@ -95,5 +95,5 @@ module.exports = { createMockFastApi };
 
 // True when this file is started by itself and not loaded by a test.
 if (require.main === module) {
-  createMockFastApi().server.listen(Number(process.argv[2]), "127.0.0.1");
+  createMockFastApi().server.listen(Number(process.argv[2]), process.argv[3] ?? "127.0.0.1");
 }

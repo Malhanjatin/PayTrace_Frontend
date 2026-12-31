@@ -1,0 +1,18 @@
+# Nothing is copied into the image build unless it is listed here. A forgotten secret, such as
+# .env.local, therefore stays out. A new top-level folder with app code must be added.
+*
+!app
+!components
+!config
+!features
+!lib
+!instrumentation.ts
+!next.config.ts
+!package-lock.json
+!package.json
+!proxy.ts
+!tsconfig.json
+
+# Also never from inside those folders
+**/.env*
+**/.DS_Store

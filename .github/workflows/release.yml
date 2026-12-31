@@ -1,0 +1,105 @@
+name: Release
+
+# The only way to production. It starts by hand, for one commit, and needs an approval. To go back,
+# start it with the commit that worked before. DEPLOYMENT.md explains both.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full commit id, 40 characters
+        required: true
+        type: string
+      rollback:
+        description: Going back to an earlier version. New findings of the scan are shown but do not stop it.
+        type: boolean
+        default: false
+
+run-name: Release ${{ inputs.commit }}
+
+permissions:
+  contents: read
+
+# One release at a time, and never stopped halfway.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check that this version may go live
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      attestations: read
+      packages: read
+    outputs:
+      image: ${{ steps.check.outputs.image }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Log in to the registry
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+      - name: Check the commit, its tests, its signature and the approval rule
+        id: check
+        env:
+          # As a variable and not inside the command, so the text cannot become a command.
+          COMMIT: ${{ inputs.commit }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          result="$(scripts/check-release.sh)"
+          echo "$result" | tee -a "$GITHUB_OUTPUT"
+      - name: Start the image and try it
+        env:
+          IMAGE: ${{ steps.check.outputs.image }}
+        run: scripts/smoke-image.sh "$IMAGE"
+      - name: Scan it again, because new problems become known every day
+        continue-on-error: ${{ inputs.rollback }}
+        env:
+          IMAGE: ${{ steps.check.outputs.image }}
+        run: |
+          set -euo pipefail
+          docker save --output image.tar "$IMAGE"
+          scripts/scan-image.sh image.tar
+
+  promote:
+    name: Put it into production
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # GitHub waits here until a reviewer approves.
+    environment: production
+    # This job runs no code from the project, because it may write.
+    permissions:
+      packages: write
+    steps:
+      - name: Move the "production" name to the checked image
+        env:
+          IMAGE: ${{ needs.check.outputs.image }}
+          COMMIT: ${{ inputs.commit }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="${IMAGE%@*}"
+          digest="${IMAGE#*@}"
+          echo "$GITHUB_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          before="$(docker buildx imagetools inspect "$name:production" --format '{{.Manifest.Digest}}' 2>/dev/null || echo none)"
+          docker buildx imagetools create --prefer-index=false --tag "$name:production" "$IMAGE"
+          after="$(docker buildx imagetools inspect "$name:production" --format '{{.Manifest.Digest}}')"
+          docker logout ghcr.io
+          if [ "$after" != "$digest" ]; then
+            echo "The production image is not the checked one." >&2
+            exit 1
+          fi
+          {
+            echo "Commit \`$COMMIT\` is now the production image."
+            echo
+            echo "- Now: \`$after\`"
+            echo "- Before: \`$before\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      # The hosting is not chosen yet. Its deploy step goes here, and must use $IMAGE with its digest.

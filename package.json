@@ -11,6 +11,8 @@
     "test": "npm run test:unit && npm run build && npm run test:e2e",
     "test:unit": "node --require ./tests/support/register.cjs --test tests/unit/*.test.ts tests/unit/*.test.tsx",
     "test:e2e": "playwright test",
+    "docker:build": "docker build -t paytrace-frontend .",
+    "test:image": "playwright test --config playwright.image.config.ts",
     "check:secrets": "node scripts/check-secrets.mjs",
     "prepare": "node -e \"try{require('child_process').execSync('git config core.hooksPath .githooks',{stdio:'ignore'})}catch{}\""
   },

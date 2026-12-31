@@ -1,0 +1,22 @@
+# Everything is pinned to exact versions, which is safe but gets old. Once a week GitHub opens pull
+# requests with newer versions, and the same checks must pass before you merge them.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        update-types: [minor, patch]
+  - package-ecosystem: docker
+    directories: [/, /.github/trivy]
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

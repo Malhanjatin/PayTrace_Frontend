@@ -40,5 +40,7 @@ structure, login or styling.
 ## Before finishing
 
 - Run `npm run lint`, `npm run typecheck` and `npm test`, which also builds.
+- After changing the Dockerfile, `next.config.ts` or a top-level folder, also run
+  `npm run docker:build && npm run test:image`.
 - Update `README.md` if files were added, moved or removed, `DESIGN.md` if a shared
   component or variable changed, and `DECISIONS.md` if a decision changed.

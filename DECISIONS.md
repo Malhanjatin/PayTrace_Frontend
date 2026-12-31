@@ -193,9 +193,29 @@ keeps the secret in one place. The address is the last entry of `X-Forwarded-For
 can write the earlier ones. If it is not a valid address the login still works, and FastAPI limits by
 email only.
 
+### 29. One image is built, tested and published
+
+GitHub builds the Docker image once, runs the browser tests against it, scans it, and publishes that
+same file. Building again for publishing could give something that was never tested. Settings are given
+when the container starts, so one image fits every environment. DEPLOYMENT.md has the details.
+
+Only the publishing job may write, and it runs no project code. A harmful package in
+the tests therefore cannot publish by itself.
+
+### 30. Publishing is automatic, going live is not
+
+Every tested version on `main` is published, but only `release.yml` changes what is live. It starts by
+hand and needs an approval, so an automatic mistake cannot reach customers. Going back uses the same
+path, so it is practised often and needs no new build.
+
+The release does not trust that the earlier steps worked. It checks the test results, the signature and
+the approval rule again, and treats a missing answer as "no". Images are compared by digest, because a
+name such as `main` can be moved to another image.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.
 - FastAPI has login and session checks. Orders, reports and logout do not exist there yet.
-- The hosting is not chosen. It decides whether the visitor's address is right.
+- The hosting is not chosen. It decides whether the visitor's address is right, and how the image is
+  put online.
 - The gaps listed at the end of SECURITY.md.

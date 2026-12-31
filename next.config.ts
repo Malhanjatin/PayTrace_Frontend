@@ -22,6 +22,9 @@ const securityHeaders = [
 
 /** Next.js settings. */
 const nextConfig: NextConfig = {
+  // Only the Dockerfile sets this. "standalone" makes a small folder that runs without
+  // node_modules, but "npm start" does not support it.
+  output: process.env.BUILD_STANDALONE === "true" ? "standalone" : undefined,
   // Do not tell visitors which framework the site runs on.
   poweredByHeader: false,
   // Source maps would let anyone read our original code.

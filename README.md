@@ -7,6 +7,7 @@ Only the login page exists so far. `/dashboard` is a placeholder that needs a lo
 - [DESIGN.md](DESIGN.md) describes the design every page uses, and the parts to build with.
 - [DECISIONS.md](DECISIONS.md) explains why the frontend is built this way.
 - [SECURITY.md](SECURITY.md) holds the security rules, how each is checked, and the known gaps.
+- [DEPLOYMENT.md](DEPLOYMENT.md) explains Docker, the checks on GitHub and publishing.
 - [CLAUDE.md](CLAUDE.md) holds the rules Claude Code follows in this project.
 
 ## Run it
@@ -67,6 +68,8 @@ This address works only on your own computer. A hosted backend needs its `https:
 | `npm test` | Runs the unit tests, builds, then runs the browser tests. Needs Google Chrome. |
 | `npm run test:unit` | Only the unit tests |
 | `npm run test:e2e` | Only the browser tests, against the last build |
+| `npm run docker:build` | Builds the Docker image |
+| `npm run test:image` | Runs the browser tests against the Docker image |
 | `npm run build` | Builds for production |
 | `npm start` | Runs the production build. Set `MOCK_AUTH=false` and `FRONTEND_PROXY_SECRET` first, or it stops at once. |
 | `npm run check:secrets` | Looks for secrets in all files and the whole git history |
@@ -107,8 +110,8 @@ If a check fails, git stops and shows the file and line, but never the secret it
 - **A false alarm:** add `secret-scan: allow` in a comment on that line.
 
 GitHub runs `.github/workflows/checks.yml` on every push and pull request: types, lint, tests,
-build, packages and secrets. To block a merge when it fails, make its two jobs required in the
-branch rules of the repository.
+build, packages, secrets and the Docker image. DEPLOYMENT.md explains it, and how to block a merge
+when it fails.
 
 `git commit --no-verify` skips the hooks, so also keep secret scanning and push protection on in
 the GitHub repository settings.
@@ -201,7 +204,18 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `playwright.config.ts` | Settings for the browser tests |
 | `tests/support/register.cjs` | Lets Node run the TypeScript unit tests |
 | `tests/support/mockFastApi.cjs` | Made-up FastAPI with two shops |
-| `.github/workflows/checks.yml` | Checks that GitHub runs on every change |
+| `.github/workflows/checks.yml` | Checks that GitHub runs on every change, and publishing |
+| `.github/workflows/release.yml` | The only way to production, by hand and with approval |
+| `.github/workflows/monitor.yml` | Daily scan for new problems |
+| `.github/rulesets/main.json` | Rule that protects `main`. Import it once on GitHub. |
+| `.github/trivy/Dockerfile` | Exact version of the image scanner |
+| `scripts/check-release.sh` | Decides whether a commit may go live |
+| `scripts/smoke-image.sh`, `scripts/scan-image.sh` | Start an image and try it, and scan it |
+| `scripts/check-sarif.mjs` | Fails the build if CodeQL found a high risk |
+| `.github/dependabot.yml` | Weekly pull requests with newer versions |
+| `Dockerfile`, `.dockerignore` | The production image, and what may go into it |
+| `compose.yml` | Runs the image on your computer |
+| `playwright.image.config.ts`, `tests/image/` | Tests against the image |
 | `scripts/check-design.mjs` | Fails if a file breaks the design rules |
 | `.githooks/pre-commit`, `.githooks/pre-push` | Checks that git runs before a commit and a push |
 | `scripts/check-secrets.mjs` | Finds passwords, keys and tokens before they reach git |

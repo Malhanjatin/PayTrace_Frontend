@@ -32,7 +32,7 @@ const KNOWN_KEYS = [
   ["GitLab token", /\bglpat-[\w-]{20,}/],
   ["npm token", /\bnpm_[A-Za-z0-9]{36}\b/],
   ["Slack token", /\bxox[abeoprs]-[\w-]{10,}/],
-  ["Slack webhook", /hooks\.slack\.com\/services\/T\w+\/B\w+\/\w+/],
+  ["Slack webhook", /\/services\/T\w+\/B\w+\/\w+/],
   ["Google API key", /\bAIza[\w-]{35}/],
   ["Stripe key", /\b(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{16,}/],
   ["Webhook signing secret", /\bwhsec_[A-Za-z0-9+/=]{16,}/],
@@ -193,13 +193,26 @@ function checkPush() {
     });
 }
 
+/**
+ * Reads a file. A deleted file and a folder give an empty text, because git can
+ * still list them. Any other problem stops the check, so no file is skipped quietly.
+ */
+function readTextFile(path) {
+  try {
+    return readFileSync(path, "utf8");
+  } catch (error) {
+    if (error.code === "ENOENT" || error.code === "EISDIR") return "";
+    throw error;
+  }
+}
+
 /** Checks every file that git tracks or could add, and the whole history. */
 function checkEverything() {
   const list = git("ls-files", "--cached", "--others", "--exclude-standard", "-z");
   const problems = checkNames(list);
   for (const path of list.split("\0")) {
-    if (!path || !existsSync(path) || !statSync(path).isFile()) continue;
-    readFileSync(path, "utf8")
+    if (!path) continue;
+    readTextFile(path)
       .split("\n")
       .forEach((line, index) => {
         const reason = findSecret(line);

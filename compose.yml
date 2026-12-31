@@ -1,0 +1,29 @@
+# Runs the production image on your own computer:
+#   docker compose --env-file .env.local up --build
+# DEPLOYMENT.md explains it. This is for trying the image, not for hosting.
+name: paytrace-frontend
+
+services:
+  web:
+    build: .
+    image: paytrace-frontend
+    ports:
+      # Only this computer can open it.
+      - "127.0.0.1:3000:3000"
+    environment:
+      # Inside a container, localhost is the container itself. This name is your computer.
+      API_URL: http://host.docker.internal:8010
+      MOCK_AUTH: "false"
+      FRONTEND_PROXY_SECRET: ${FRONTEND_PROXY_SECRET:?Set it in .env.local. See DEPLOYMENT.md.}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    # The server needs none of these rights, so an attacker does not get them either.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 200
