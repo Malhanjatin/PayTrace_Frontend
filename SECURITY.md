@@ -53,9 +53,10 @@ the project owner first.
 
 This section is a record, not a rule. Update it when a check is added or removed.
 
-Company isolation is **NOT PROVEN**. FastAPI does not exist yet, so the tests use a made-up one
-(`tests/support/mockFastApi.cjs`). They show that this app sends only the user's own token and
-handles a 404 correctly. They cannot show that the real FastAPI refuses the wrong company.
+Company isolation is **NOT PROVEN** for orders and reports, because they do not exist in FastAPI yet.
+The login part does exist, and the backend tests isolation there for sessions only. The tests here
+use a made-up FastAPI (`tests/support/mockFastApi.cjs`). They show that this app sends only the
+user's own token and handles a 404 correctly.
 
 | Area | Enforced in | Checked by |
 | --- | --- | --- |
@@ -65,6 +66,7 @@ handles a 404 correctly. They cannot show that the real FastAPI refuses the wron
 | No tenant id, fixed address, no caching | `lib/getPrivate.ts`, `lib/callFastApi.ts` | `getPrivate.test.ts`, lint |
 | Text never shown as HTML | React, `eslint.config.mjs` | `plainText.test.tsx`, `requests.spec.ts`, lint |
 | Origin | `lib/isSameOrigin.ts`, `proxy.ts`, each route | `isSameOrigin.test.ts`, `requests.spec.ts` |
+| Visitor's address and proxy secret | `getClientAddress.ts`, `fastApiLogin.ts`, `config/env.ts` | `getClientAddress.test.ts`, `fastApiLogin.test.ts`, `visitorAddress.spec.ts` |
 | Browser headers | `proxy.ts`, `next.config.ts` | `requests.spec.ts` |
 | Secrets in browser code, source maps, mock mode | `config/env.ts`, `instrumentation.ts` | `build.spec.ts`, `env.test.ts` |
 | Secrets in git, packages | `.githooks/`, `scripts/check-secrets.mjs` | `.github/workflows/checks.yml` |
@@ -74,8 +76,7 @@ links from data and Markdown.
 
 Known gaps:
 
-- `GET /api/v1/auth/me` is an assumption. The FastAPI team must confirm its path and answer.
 - Logout removes the cookie, but the token stays valid in FastAPI until it expires. FastAPI needs
   an address that cancels it.
-- FastAPI sees the address of this server and not the visitor's, so limiting login attempts by IP
-  address would block everyone at once.
+- The visitor's address is right only behind exactly one load balancer. The hosting is not chosen
+  yet, so check this before production. The README explains it under "The visitor's address".

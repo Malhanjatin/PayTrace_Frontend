@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { authenticate } from "@/features/auth/server/authenticate";
+import { getClientAddress } from "@/features/auth/server/getClientAddress";
 import { parseCredentials } from "@/features/auth/server/parseCredentials";
 import type { LoginError } from "@/features/auth/types";
 import { isSameOrigin } from "@/lib/isSameOrigin";
@@ -31,7 +32,8 @@ function fail(error: LoginError) {
  * 1. Refuse requests sent by other websites. proxy.ts checks this too, but a
  *    route must stay safe if that file's matcher changes.
  * 2. Read and check the email and password.
- * 3. Ask FastAPI, or the mock, whether they are correct.
+ * 3. Ask FastAPI, or the mock, whether they are correct. The
+ *    visitor's address goes along, so FastAPI can limit logins per visitor.
  * 4. If they are, store the token in an httpOnly cookie and answer { ok: true }.
  *
  * Anything that breaks on our side is logged with its error code, and the
@@ -46,7 +48,7 @@ export async function POST(request: Request) {
   if (!credentials) return fail("invalid_request");
 
   try {
-    const result = await authenticate(credentials);
+    const result = await authenticate(credentials, getClientAddress(request.headers));
     if (!result.ok) return fail(result.error);
 
     const response = NextResponse.json({ ok: true });

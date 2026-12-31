@@ -2,8 +2,8 @@ import "server-only";
 import { AppError } from "@/lib/AppError";
 
 /**
- * The only file that reads API_URL and MOCK_AUTH, so a setup mistake is always
- * found here. "server-only" makes the build fail if browser code imports it.
+ * The only file that reads API_URL, MOCK_AUTH and FRONTEND_PROXY_SECRET, so a
+ * setup mistake is always found here. "server-only" makes the build fail if browser code imports it.
  */
 
 /**
@@ -36,4 +36,33 @@ export function getApiUrl(): string {
   const apiUrl = process.env.API_URL;
   if (!apiUrl) throw new AppError("CONFIG_API_URL_MISSING", "API_URL is not set.");
   return apiUrl.replace(/\/+$/, "");
+}
+
+/** At least 32 visible ASCII characters, because the value is sent in a header. */
+const VALID_PROXY_SECRET = /^[\x21-\x7e]{32,}$/;
+
+/**
+ * Returns the secret that proves to FastAPI that a visitor's address comes from
+ * this server. FastAPI must have the same value. Send it only with the login,
+ * and never log it or return it to the browser.
+ *
+ * Called when the server starts (instrumentation.ts) and again on every login.
+ *
+ * @returns The secret, or null in development when it is not set.
+ * @throws AppError CONFIG_PROXY_SECRET_MISSING if it is not set in production.
+ * @throws AppError CONFIG_PROXY_SECRET_INVALID if it is too short or has spaces.
+ */
+export function getFrontendProxySecret(): string | null {
+  const secret = process.env.FRONTEND_PROXY_SECRET;
+  if (!secret) {
+    if (process.env.NODE_ENV !== "production") return null;
+    throw new AppError("CONFIG_PROXY_SECRET_MISSING", "FRONTEND_PROXY_SECRET is not set.");
+  }
+  if (!VALID_PROXY_SECRET.test(secret)) {
+    throw new AppError(
+      "CONFIG_PROXY_SECRET_INVALID",
+      "FRONTEND_PROXY_SECRET needs at least 32 characters without spaces.",
+    );
+  }
+  return secret;
 }

@@ -23,8 +23,9 @@ Set `MOCK_AUTH=true` in `.env.local` to work without FastAPI, then open http://l
 
 | Setting | Meaning |
 | --- | --- |
-| `API_URL` | Base URL of FastAPI, such as `http://localhost:8000` |
+| `API_URL` | Base URL of FastAPI, such as `http://localhost:8010` |
 | `MOCK_AUTH` | `true` uses the fake accounts below. Not allowed in production. |
+| `FRONTEND_PROXY_SECRET` | Proves to FastAPI that the visitor's address comes from this server. Same value as in the backend, at least 32 characters. Required in production. |
 
 | Mock email | Password | Result |
 | --- | --- | --- |
@@ -42,10 +43,26 @@ Set `MOCK_AUTH=true` in `.env.local` to work without FastAPI, then open http://l
 | `npm run test:unit` | Only the unit tests |
 | `npm run test:e2e` | Only the browser tests, against the last build |
 | `npm run build` | Builds for production |
-| `npm start` | Runs the production build. Set `MOCK_AUTH=false` first, or it stops at once. |
+| `npm start` | Runs the production build. Set `MOCK_AUTH=false` and `FRONTEND_PROXY_SECRET` first, or it stops at once. |
 | `npm run check:secrets` | Looks for secrets in all files and the whole git history |
 
 Run lint, typecheck and test before pushing. The tests use made-up data and only this computer.
+
+## The visitor's address
+
+FastAPI limits logins per visitor, but it sees only this server. So `POST /api/v1/auth/login`, and no
+other request, also sends `X-PayTrace-Client-IP` and `X-PayTrace-Proxy-Secret`.
+
+The address is the last entry of `X-Forwarded-For`. **This is right only behind exactly one load
+balancer that adds the visitor's address to the end.**
+
+| Hosting | Result |
+| --- | --- |
+| No load balancer | A visitor can choose the address and avoid the limit |
+| One | Right |
+| Two, such as a CDN in front of a load balancer | All visitors behind the CDN share its address and block each other |
+
+Check this before production, and change `features/auth/server/getClientAddress.ts` if it differs.
 
 ## Security checks before every commit and push
 
@@ -119,6 +136,7 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `client/sessionChange.ts` | Full page load after signing in or out, and tells other tabs |
 | `server/requireSession.ts` | Session check that every private page calls first |
 | `server/parseCredentials.ts` | Checks the incoming request |
+| `server/getClientAddress.ts` | Finds the visitor's IP address |
 | `server/authenticate.ts` | Chooses FastAPI or the mock |
 | `server/fastApiLogin.ts` | Calls FastAPI and checks its answer |
 | `server/mockLogin.ts` | Fake accounts for development |
@@ -138,7 +156,7 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/TextField/` | Text input with label, icon and error message |
 | `components/Alert/` | Red box for a problem with the whole form or page |
 | `components/Icons/` | All line icons |
-| `config/env.ts` | Reads `API_URL` and `MOCK_AUTH` |
+| `config/env.ts` | Reads `API_URL`, `MOCK_AUTH` and `FRONTEND_PROXY_SECRET` |
 | `lib/AppError.ts` | Error class and the list of error codes |
 | `lib/logError.ts` | Writes one line to the server log |
 | `lib/sessionCookie.ts` | Sets, reads and removes the httpOnly cookie with the token |
@@ -146,7 +164,7 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `lib/getPrivate.ts` | Reads private data as the signed-in user |
 | `lib/isSameOrigin.ts` | Says whether a request came from our own pages |
 | `proxy.ts` | Runs before every request: Origin check and Content-Security-Policy |
-| `instrumentation.ts` | Stops the server if mock mode is on in production |
+| `instrumentation.ts` | Stops the server if a setting is unsafe, such as mock mode in production |
 
 ### Setup
 
@@ -170,7 +188,7 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 
 1. `LoginForm` reads the fields, and `validateCredentials` checks them.
 2. `requestLogin` sends them to `POST /api/login`.
-3. `route.ts` runs `parseCredentials`, then `authenticate`.
+3. `route.ts` runs `parseCredentials` and `getClientAddress`, then `authenticate`.
 4. `authenticate` uses `fastApiLogin` or `mockLogin`.
 5. If the login is correct, `sessionCookie` stores the token and the browser goes to `/dashboard`.
 6. If not, `requestLogin` picks a message and `LoginForm` shows it.
@@ -183,6 +201,8 @@ When the page says "PayTrace is unavailable", look in the server log for a line 
 | Code | Likely cause | Open |
 | --- | --- | --- |
 | `CONFIG_API_URL_MISSING` | `API_URL` is not set | `config/env.ts` |
+| `CONFIG_PROXY_SECRET_MISSING` | `FRONTEND_PROXY_SECRET` is not set in production; the server stops at startup | `config/env.ts` |
+| `CONFIG_PROXY_SECRET_INVALID` | It has fewer than 32 characters or a space; the server stops at startup | `config/env.ts` |
 | `CONFIG_MOCK_IN_PRODUCTION` | `MOCK_AUTH=true` in production; the server stops at startup | `config/env.ts` |
 | `FASTAPI_UNREACHABLE` | FastAPI is down or `API_URL` is wrong | `lib/callFastApi.ts` |
 | `FASTAPI_TIMEOUT` | FastAPI took longer than 10 seconds | `lib/callFastApi.ts` |

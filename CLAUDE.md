@@ -15,7 +15,7 @@ structure, login or styling.
 - `features/<name>/`: `components/`, `client/` (browser) and `server/` (server only).
 - `components/`: the design system. Use `Card`, `Button`, `IconButton`, `TextField`, `Alert`,
   `Timeline`, `Icons`, `Header` and `Logo` instead of writing new versions.
-- `config/env.ts`: the only place that reads `API_URL` and `MOCK_AUTH`.
+- `config/env.ts`: the only place that reads `API_URL`, `MOCK_AUTH` and `FRONTEND_PROXY_SECRET`.
 - `lib/`: helpers that belong to no feature. Call FastAPI only through `getPrivate` or `callFastApi`.
 - `tests/`: `unit/`, `e2e/` (browser) and `support/`.
 - Features do not import from `app/` or from each other.

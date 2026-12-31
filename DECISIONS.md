@@ -49,7 +49,7 @@ shows the same message as 401.
 
 ### 8. Mock mode cannot run in production
 
-FastAPI is not ready, so `MOCK_AUTH=true` provides fake accounts. In production they would let
+`MOCK_AUTH=true` provides fake accounts, so the frontend can be worked on without the backend. In production they would let
 anyone in, so the check runs at startup and again on every login. In production the server
 stops at once. It used to stay up and answer with a 500, which is easier to miss.
 
@@ -185,8 +185,17 @@ Vitest was tried first. The version that works on Node 21 brought in two critica
 and the fixed one needs a newer Node. Node's runner needs no package, only the small loader in
 `tests/support/register.cjs`. Playwright is the only package added for tests.
 
+### 28. The visitor's address is sent only with a login
+
+FastAPI sees only this server, so it could not limit logins per visitor. The login now sends the
+visitor's address, with a secret that proves it comes from us. No other request carries them, which
+keeps the secret in one place. The address is the last entry of `X-Forwarded-For`, because a visitor
+can write the earlier ones. If it is not a valid address the login still works, and FastAPI limits by
+email only.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.
-- The FastAPI connection has only been tested against a made-up server.
+- FastAPI has login and session checks. Orders, reports and logout do not exist there yet.
+- The hosting is not chosen. It decides whether the visitor's address is right.
 - The gaps listed at the end of SECURITY.md.

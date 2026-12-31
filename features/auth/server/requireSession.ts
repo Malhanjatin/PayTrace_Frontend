@@ -25,8 +25,8 @@ export async function requireSession(): Promise<Session> {
 /**
  * Asks FastAPI who the token belongs to, so an expired or invented token is refused.
  *
- * GET /api/v1/auth/me is an assumption. FastAPI is not ready, so its path and
- * answer must be confirmed. Until it exists, real logins cannot open /dashboard.
+ * GET /api/v1/auth/me answers { email, company_name }, or 401 for a missing,
+ * invalid, expired or cancelled token.
  *
  * @returns The session, or null if the token is missing or refused.
  */

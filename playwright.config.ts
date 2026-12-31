@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { TEST_PROXY_SECRET } from "./tests/support/proxySecret";
 
 /**
  * Browser tests against the production build on this computer, with a made-up
@@ -31,7 +32,11 @@ export default defineConfig({
       url: `http://localhost:${APP_PORT}/login`,
       reuseExistingServer: false,
       // These win over .env.local, where mock mode is often on.
-      env: { API_URL: `http://127.0.0.1:${API_PORT}`, MOCK_AUTH: "false" },
+      env: {
+        API_URL: `http://127.0.0.1:${API_PORT}`,
+        MOCK_AUTH: "false",
+        FRONTEND_PROXY_SECRET: TEST_PROXY_SECRET,
+      },
     },
   ],
 });

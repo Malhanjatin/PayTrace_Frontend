@@ -2,13 +2,15 @@
 
 /**
  * A made-up FastAPI for the tests, with two shops. All of its data is invented.
+ * Login and /auth/me answer like the real one. The real one has no orders or
+ * reports yet, so those answers are only a guess.
  *
  * It decides who may see an order by the token, which is how the real FastAPI
  * must work. It cannot prove that the real one does.
  *
  *   node tests/support/mockFastApi.cjs <port>
  */
-const { randomUUID } = require("node:crypto");
+const { randomBytes } = require("node:crypto");
 const { createServer } = require("node:http");
 
 /** Every account uses this password. It opens nothing but this file. */
@@ -55,24 +57,29 @@ function createMockFastApi() {
     requests.push({ method, url, headers });
 
     if (method === "POST" && url === "/api/v1/auth/login") {
-      const { email, password } = JSON.parse(await readBody(request));
+      const { email, password, ...others } = JSON.parse(await readBody(request));
+      if (Object.keys(others).length > 0) return [422, { error: "invalid_request" }];
+      if (email === "refused@shop-a.test") return [422, { error: "invalid_request" }];
+      if (email === "limited@shop-a.test") return [429, { error: "too_many_attempts" }];
+      if (email === "busy@shop-a.test") return [503, { error: "busy" }];
       if (email === "crash@shop-a.test") return [500, { detail: INTERNAL_DETAILS }];
       const account = ACCOUNTS[email];
-      if (!account || password !== PASSWORD) return [401, { detail: "wrong" }];
-      const id = randomUUID();
+      if (!account || password !== PASSWORD) return [401, { error: "invalid_credentials" }];
+      // 43 characters, like the real token
+      const id = randomBytes(32).toString("base64url");
       sessions.set(id, { ...account, email });
-      return [200, { access_token: id, expires_in: 3600 }];
+      return [200, { access_token: id, expires_in: 28800 }];
     }
 
-    if (method !== "GET") return [405, { detail: "method" }];
+    if (method !== "GET") return [405, { error: "method_not_allowed" }];
     const session = sessions.get(headers.authorization?.replace(/^Bearer /, ""));
-    if (!session) return [401, { detail: "no session" }];
+    if (!session) return [401, { error: "unauthorized" }];
     if (url === "/api/v1/auth/me") {
       if (session.broken) return [500, { detail: INTERNAL_DETAILS }];
       return [200, { email: session.email, company_name: session.company_name }];
     }
     const item = PRIVATE_DATA[url];
-    return item?.shop === session.shop ? [200, item.body] : [404, { detail: "not found" }];
+    return item?.shop === session.shop ? [200, item.body] : [404, { error: "not_found" }];
   }
 
   const server = createServer(async (request, response) => {

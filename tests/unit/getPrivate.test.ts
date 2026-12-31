@@ -70,7 +70,7 @@ test("only the token says who is asking", async () => {
   await getPrivate("/api/v1/orders/B-2001");
   assert.equal(requests.length, 1);
   assert.equal(requests[0]?.headers.authorization, `Bearer ${tokenB}`);
-  assert.doesNotMatch(JSON.stringify(requests[0]), /tenant/i);
+  assert.doesNotMatch(JSON.stringify(requests[0]), /tenant|x-paytrace/i);
 });
 
 for (const path of [
