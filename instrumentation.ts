@@ -1,4 +1,4 @@
-import { getFrontendProxySecret, isMockAuthEnabled } from "@/config/env";
+import { getFrontendProxySecret, isMockAuthEnabled, isSampleDataAllowed } from "@/config/env";
 import { logError } from "@/lib/logError";
 
 /**
@@ -9,6 +9,8 @@ import { logError } from "@/lib/logError";
  *
  * - Mock mode is on in production, where the fake accounts would let anyone in.
  * - FRONTEND_PROXY_SECRET is missing in production, or not valid.
+ *
+ * It also writes a warning when production shows sample data.
  */
 export function register() {
   // process.exit exists only in Node.js, and Next.js can also call this elsewhere.
@@ -16,6 +18,9 @@ export function register() {
     try {
       isMockAuthEnabled();
       getFrontendProxySecret();
+      if (process.env.NODE_ENV === "production" && isSampleDataAllowed()) {
+        console.warn("[startup] ALLOW_SAMPLE_DATA is on: the dashboard shows made-up data, not real payments.");
+      }
     } catch (error) {
       logError("startup", error);
       process.exit(1);

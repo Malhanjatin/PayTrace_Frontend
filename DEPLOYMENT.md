@@ -109,6 +109,7 @@ For daily work keep using `npm run dev`. It is faster and shows changes at once.
 | --- | --- |
 | `API_URL` | The `https://` address of the backend, without `/api/v1` |
 | `FRONTEND_PROXY_SECRET` | Same value as in the backend, at least 32 characters |
+| `ALLOW_SAMPLE_DATA` | Leave it out for real customers. `true` shows made-up data, for a demo. |
 | `MOCK_AUTH` | Leave it out. With `true` the container stops at once. |
 | `PORT` | Optional. Default 3000. |
 

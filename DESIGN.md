@@ -9,7 +9,7 @@ Build new screens from the parts below. Do not copy styles from another componen
 | --- | --- |
 | Colours, fonts, sizes, spacing, radius, shadows, motion | Variables in `app/globals.css` |
 | Reusable parts | `components/` |
-| Page frame for the dashboard | `app/dashboard/layout.tsx` |
+| Page frame for the dashboard | `app/(private)/layout.tsx` |
 | Automatic check | `scripts/check-design.mjs`, part of `npm run lint` |
 
 ## Look
@@ -32,7 +32,7 @@ Build new screens from the parts below. Do not copy styles from another componen
 - **Size:** fields and buttons are `--control-height`. Controls use `--radius-sm`, cards `--radius-lg`.
 - **Spacing:** use the `--space-*` scale, `--field-gap` between fields and `--section-gap`
   before a main button.
-- **Page frame:** `--page-width` and `--page-padding`, the same on every page.
+- **Page frame:** `--page-width` and `--page-padding`. Dashboard pages use the narrower `--dashboard-width`.
 
 ## Components
 
@@ -47,6 +47,9 @@ Build new screens from the parts below. Do not copy styles from another componen
 | `Icons` | All line icons. Add new ones here, on the same 24 by 24 grid. |
 | `Timeline` | The events of one order. Takes any number of steps, and turns into a list when narrow. |
 | `Header` | The bar at the top of every page, with the logo. Put a button inside it to show it on the right, and links in `nav`. `logoHref` makes the logo a link. |
+| `MainMenu` | The menu of the signed-in pages. Goes in `nav` of `Header`, with `hideTagline`. |
+| `PageTitle` | The `h1` of a dashboard page, with one gradient accent, a sentence and buttons. |
+| `NoData` | Shown instead of a page when no data is connected. |
 | `Logo` | The logo and name. Already inside `Header`. With `href` it is a link that loads the page again. |
 
 `Timeline` and the headline respond to their container. Put `container-type: inline-size` on the

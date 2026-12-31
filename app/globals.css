@@ -7,6 +7,7 @@
   /* Surfaces, from furthest back to closest */
   --color-bg: #0c0c0e;
   --color-raised: #1d1d22;
+  --color-selected: #25232f;
   --color-field: #0c0c0e;
 
   /* Card surface and border: slightly lighter at the top, like light from above */
@@ -70,6 +71,9 @@
   /* Follows the width of its container (cqi), so each headline sentence stays on one line */
   --text-display: clamp(1.25rem, 7.4cqi, 3.5rem);
 
+  /* The h1 of a dashboard page */
+  --text-heading: clamp(1.75rem, 3.2vw, 2.625rem);
+
   /* Section headings on the public page */
   --text-section: clamp(1.75rem, 3.6vw, 2.75rem);
 
@@ -85,6 +89,8 @@
 
   /* Page frame, shared by every page */
   --page-width: 88rem;
+  /* The dashboard is narrower, so table rows stay easy to follow */
+  --dashboard-width: calc(74rem + 2 * var(--page-padding));
   --page-padding: clamp(1rem, 4vw, 3rem);
 
   /* Height of the header that stays at the top, and the space between sections */

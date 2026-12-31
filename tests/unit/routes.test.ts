@@ -15,7 +15,7 @@ function readCode(file: string): string {
 }
 
 test("finds the pages and route handlers", () => {
-  assert.ok(files.includes("app/dashboard/page.tsx"));
+  assert.ok(files.includes("app/(private)/dashboard/page.tsx"));
   assert.ok(files.includes("app/api/login/route.ts"));
 });
 

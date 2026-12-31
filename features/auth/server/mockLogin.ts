@@ -16,10 +16,12 @@ export function mockLogin({ email, password }: Credentials): AuthResult {
     case "down@paytrace.test":
       return { ok: false, error: "unavailable" };
     case "demo@paytrace.test":
+    case "member@paytrace.test":
       if (password === "paytrace-demo") {
-        return { ok: true, token: `mock.${crypto.randomUUID()}`, expiresIn: 3600 };
+        const role = email.toLowerCase().startsWith("demo") ? "admin" : "member";
+        return { ok: true, token: `mock.${role}.${crypto.randomUUID()}`, expiresIn: 3600 };
       }
-      // A wrong password for the demo account falls through to the 401 below.
+      // A wrong password for these two accounts falls through to the 401 below.
   }
   return { ok: false, error: "invalid_credentials" };
 }

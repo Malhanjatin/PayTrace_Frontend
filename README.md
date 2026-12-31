@@ -2,7 +2,7 @@
 
 PayTrace helps company support and engineering teams find out why a paid order is stuck.
 
-`/login` is the public page: signing in on the first screen, and what PayTrace is below it. `/dashboard` is a placeholder that needs a login.
+`/login` is the public page: signing in on the first screen, and what PayTrace is below it. `/dashboard`, `/payments`, `/investigations`, `/mapping` and `/connection` need a login and show made-up sample data. The last two are for admins only.
 
 - [DESIGN.md](DESIGN.md) describes the design every page uses, and the parts to build with.
 - [DECISIONS.md](DECISIONS.md) explains why the frontend is built this way.
@@ -51,6 +51,7 @@ This address works only on your own computer. A hosted backend needs its `https:
 | --- | --- |
 | `API_URL` | Base URL of FastAPI, such as `http://localhost:8010` |
 | `MOCK_AUTH` | `true` uses the fake accounts below. Not allowed in production. |
+| `ALLOW_SAMPLE_DATA` | `true` shows the made-up dashboard data in production too. Otherwise the pages say that no data is connected. |
 | `FRONTEND_PROXY_SECRET` | Proves to FastAPI that the visitor's address comes from this server. Same value as in the backend, at least 32 characters. Required in production. |
 
 | Mock email | Password | Result |
@@ -141,8 +142,11 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `page.tsx` | `/` sends visitors to `/login` |
 | `login/page.tsx` | `/login` places the header, form, side panel, sections and footer |
 | `login/page.module.css` | The first screen in one or two columns, and the space between sections |
-| `dashboard/layout.tsx` | Frame around every dashboard page: logo, sign out, width and spacing |
-| `dashboard/page.tsx` | `/dashboard` placeholder. Needs a login. |
+| `(private)/layout.tsx` | Frame around every signed-in page: menu, account, sign out, width and spacing. `(private)` is not part of the address. |
+| `(private)/dashboard/page.tsx` | `/dashboard`, the overview |
+| `(private)/payments/page.tsx` | `/payments` |
+| `(private)/investigations/page.tsx`, `[id]/page.tsx` | `/investigations`, and the report about one order |
+| `(private)/mapping/page.tsx`, `connection/page.tsx` | `/mapping` and `/connection`. Admins only. |
 | `next.config.ts` (main folder) | Sends `/about`, `/help` and the other sections to that part of `/login` |
 | `api/login/route.ts` | `POST /api/login`, the address the form calls |
 | `api/logout/route.ts` | `POST /api/logout`, removes the session cookie |
@@ -194,6 +198,9 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | File | Job |
 | --- | --- |
 | `components/Header/` | Bar at the top of every page |
+| `components/MainMenu/` | Menu of the signed-in pages, behind a button on small screens. Runs in the browser. |
+| `components/PageTitle/` | Heading, sentence and buttons at the top of a dashboard page |
+| `components/NoData/` | Notice when no data is connected |
 | `components/Logo/` | PayTrace logo and its animation |
 | `components/Card/` | Box for content, with a normal and a compact size |
 | `components/Timeline/` | The events of an order, joined by a line |
@@ -203,7 +210,8 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/TextField/` | Text input with label, icon and error message |
 | `components/Alert/` | Red box for a problem with the whole form or page |
 | `components/Icons/` | All line icons |
-| `config/env.ts` | Reads `API_URL`, `MOCK_AUTH` and `FRONTEND_PROXY_SECRET` |
+| `config/env.ts` | Reads `API_URL`, `MOCK_AUTH`, `FRONTEND_PROXY_SECRET` and `ALLOW_SAMPLE_DATA` |
+| `lib/server/sample-data/` | Made-up dashboard data, and the functions that pages read it with |
 | `lib/AppError.ts` | Error class and the list of error codes |
 | `lib/logError.ts` | Writes one line to the server log |
 | `lib/sessionCookie.ts` | Sets, reads and removes the httpOnly cookie with the token |
@@ -261,6 +269,7 @@ When the page says "PayTrace is unavailable", look in the server log for a line 
 | `CONFIG_API_URL_MISSING` | `API_URL` is not set | `config/env.ts` |
 | `CONFIG_PROXY_SECRET_MISSING` | `FRONTEND_PROXY_SECRET` is not set in production; the server stops at startup | `config/env.ts` |
 | `CONFIG_PROXY_SECRET_INVALID` | It has fewer than 32 characters or a space; the server stops at startup | `config/env.ts` |
+| `CONFIG_SAMPLE_DATA_OFF` | A page read sample data in production without `ALLOW_SAMPLE_DATA=true` | The page, which must check `isSampleDataAllowed` first |
 | `CONFIG_MOCK_IN_PRODUCTION` | `MOCK_AUTH=true` in production; the server stops at startup | `config/env.ts` |
 | `FASTAPI_UNREACHABLE` | FastAPI is down or `API_URL` is wrong | `lib/callFastApi.ts` |
 | `FASTAPI_TIMEOUT` | FastAPI took longer than 10 seconds | `lib/callFastApi.ts` |

@@ -1,0 +1,513 @@
+{
+  "note": "Made-up sample data. No real orders or customers.",
+  "totals": {
+    "today": {
+      "successful": 96,
+      "failed": 11,
+      "attempts": 114,
+      "successfulAmountInr": 224900
+    },
+    "last7Days": {
+      "successful": 828,
+      "failed": 116,
+      "pending": 8,
+      "attempts": 952,
+      "successfulAmountInr": 1943600
+    }
+  },
+  "flow": {
+    "started": 952,
+    "captured": 831,
+    "shopUpdated": 828,
+    "notPaid": 121,
+    "notPaidFailed": 115,
+    "notPaidWaiting": 6,
+    "stopped": 3,
+    "stoppedAmountInr": 6650
+  },
+  "days": [
+    {
+      "date": "25 Dec",
+      "successful": 112,
+      "failed": 14,
+      "pending": 0,
+      "note": "A normal day."
+    },
+    {
+      "date": "26 Dec",
+      "successful": 118,
+      "failed": 12,
+      "pending": 0,
+      "note": "The lowest number of failures this week."
+    },
+    {
+      "date": "27 Dec",
+      "successful": 131,
+      "failed": 17,
+      "pending": 0,
+      "note": "The busiest day, with a normal share of failures."
+    },
+    {
+      "date": "28 Dec",
+      "successful": 124,
+      "failed": 15,
+      "pending": 0,
+      "note": "A normal day."
+    },
+    {
+      "date": "29 Dec",
+      "successful": 120,
+      "failed": 31,
+      "pending": 0,
+      "note": "18 of these failures were Gateway B timeouts."
+    },
+    {
+      "date": "30 Dec",
+      "successful": 127,
+      "failed": 16,
+      "pending": 1,
+      "note": "Back to the usual level."
+    },
+    {
+      "date": "31 Dec",
+      "successful": 96,
+      "failed": 11,
+      "pending": 7,
+      "note": "Today so far. 7 payments are still waiting."
+    }
+  ],
+  "usualFailedRange": [
+    11,
+    17
+  ],
+  "failureReasons": [
+    {
+      "reason": "Bank declined",
+      "count": 41
+    },
+    {
+      "reason": "Gateway timeout",
+      "count": 29
+    },
+    {
+      "reason": "Insufficient funds",
+      "count": 22
+    },
+    {
+      "reason": "Authentication failed",
+      "count": 15
+    },
+    {
+      "reason": "Unknown",
+      "count": 9
+    }
+  ],
+  "gateways": [
+    {
+      "name": "Gateway A",
+      "successful": 548,
+      "failed": 57,
+      "pending": 5
+    },
+    {
+      "name": "Gateway B",
+      "successful": 280,
+      "failed": 59,
+      "pending": 3
+    }
+  ],
+  "orderUpdates": [
+    {
+      "name": "Processed first time",
+      "count": 795,
+      "text": "The order was updated straight away."
+    },
+    {
+      "name": "Arrived late",
+      "count": 19,
+      "text": "The order was updated after a delay."
+    },
+    {
+      "name": "Worked after a retry",
+      "count": 14,
+      "text": "The first try failed, then it worked."
+    },
+    {
+      "name": "Shop never updated",
+      "count": 3,
+      "text": "These are the 3 stuck orders."
+    }
+  ],
+  "problemOrders": [
+    {
+      "order": "ORD-10245",
+      "amount": "₹2,000",
+      "finding": "Paid, but webhook processing failed",
+      "orderSays": "Pending",
+      "gatewaySays": "Captured",
+      "placed": "10:00",
+      "customerWaiting": true
+    },
+    {
+      "order": "ORD-10238",
+      "amount": "₹3,200",
+      "finding": "Paid, but marked failed after a timeout",
+      "orderSays": "Pending",
+      "gatewaySays": "Captured",
+      "placed": "09:41",
+      "customerWaiting": true
+    },
+    {
+      "order": "ORD-10231",
+      "amount": "₹1,450",
+      "finding": "Paid, but no webhook recorded",
+      "orderSays": "Pending",
+      "gatewaySays": "Captured",
+      "placed": "09:26",
+      "customerWaiting": true
+    },
+    {
+      "order": "ORD-10217",
+      "amount": "₹2,600",
+      "finding": "Possible double charge",
+      "orderSays": "Paid",
+      "gatewaySays": "Captured twice",
+      "placed": "08:52",
+      "customerWaiting": false
+    },
+    {
+      "order": "ORD-10204",
+      "amount": "₹899",
+      "finding": "Order marked paid, payment failed",
+      "orderSays": "Paid",
+      "gatewaySays": "Failed",
+      "placed": "08:15",
+      "customerWaiting": false
+    },
+    {
+      "order": "ORD-10198",
+      "amount": "₹1,799",
+      "finding": "Not enough evidence yet",
+      "orderSays": "Pending",
+      "gatewaySays": "No answer",
+      "placed": "07:58",
+      "customerWaiting": false
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay_79",
+      "order": "ORD-10252",
+      "gateway": "Gateway A",
+      "amount": "₹1,299",
+      "shopRecord": "Successful",
+      "gatewaySays": "Not checked",
+      "reason": "No problem",
+      "time": "10:19",
+      "doesNotMatch": false,
+      "meaning": "The shop recorded this payment and updated the order. Nothing to do.",
+      "path": {
+        "gateway": "Shop recorded it as paid",
+        "shop": "Order updated"
+      }
+    },
+    {
+      "id": "pay_78",
+      "order": "ORD-10251",
+      "gateway": "Gateway B",
+      "amount": "₹3,450",
+      "shopRecord": "Failed",
+      "gatewaySays": "Not checked",
+      "reason": "Bank declined",
+      "time": "10:16",
+      "doesNotMatch": false,
+      "meaning": "The customer's bank refused the payment. They can try again or use another method.",
+      "path": {
+        "gateway": "Stopped: bank declined",
+        "shop": "Order not paid"
+      }
+    },
+    {
+      "id": "pay_77",
+      "order": "ORD-10250",
+      "gateway": "Gateway A",
+      "amount": "₹780",
+      "shopRecord": "Successful",
+      "gatewaySays": "Not checked",
+      "reason": "No problem",
+      "time": "10:12",
+      "doesNotMatch": false,
+      "meaning": "The shop recorded this payment and updated the order. Nothing to do.",
+      "path": {
+        "gateway": "Shop recorded it as paid",
+        "shop": "Order updated"
+      }
+    },
+    {
+      "id": "pay_76",
+      "order": "ORD-10249",
+      "gateway": "Gateway A",
+      "amount": "₹2,150",
+      "shopRecord": "Pending",
+      "gatewaySays": "Pending",
+      "reason": "Waiting for the bank",
+      "time": "10:11",
+      "doesNotMatch": false,
+      "meaning": "The bank has not given a final answer. PayTrace will check again automatically.",
+      "path": {
+        "gateway": "Waiting for the bank",
+        "shop": "Order still waiting"
+      }
+    },
+    {
+      "id": "pay_75",
+      "order": "ORD-10248",
+      "gateway": "Gateway B",
+      "amount": "₹4,999",
+      "shopRecord": "Failed",
+      "gatewaySays": "Not checked",
+      "reason": "Insufficient funds",
+      "time": "10:08",
+      "doesNotMatch": false,
+      "meaning": "The customer did not have enough money in the account. They can try another method.",
+      "path": {
+        "gateway": "Stopped: insufficient funds",
+        "shop": "Order not paid"
+      }
+    },
+    {
+      "id": "pay_74",
+      "order": "ORD-10247",
+      "gateway": "Gateway A",
+      "amount": "₹640",
+      "shopRecord": "Successful",
+      "gatewaySays": "Not checked",
+      "reason": "No problem",
+      "time": "10:05",
+      "doesNotMatch": false,
+      "meaning": "The shop recorded this payment and updated the order. Nothing to do.",
+      "path": {
+        "gateway": "Shop recorded it as paid",
+        "shop": "Order updated"
+      }
+    },
+    {
+      "id": "pay_71",
+      "order": "ORD-10245",
+      "gateway": "Gateway A",
+      "amount": "₹2,000",
+      "shopRecord": "Pending",
+      "gatewaySays": "Captured",
+      "reason": "Webhook processing failed",
+      "time": "10:00",
+      "doesNotMatch": true,
+      "meaning": "The customer paid, but the shop could not process the webhook. Do not ask them to pay again.",
+      "path": {
+        "gateway": "Gateway captured it",
+        "shop": "Stopped: webhook failed"
+      }
+    },
+    {
+      "id": "pay_66",
+      "order": "ORD-10238",
+      "gateway": "Gateway B",
+      "amount": "₹3,200",
+      "shopRecord": "Failed",
+      "gatewaySays": "Captured",
+      "reason": "Gateway timeout",
+      "time": "09:41",
+      "doesNotMatch": true,
+      "meaning": "The shop stopped waiting and marked this as failed. The gateway finished it later, so the customer has paid.",
+      "path": {
+        "gateway": "Gateway captured it late",
+        "shop": "Stopped: shop timed out first"
+      }
+    },
+    {
+      "id": "pay_60",
+      "order": "ORD-10231",
+      "gateway": "Gateway A",
+      "amount": "₹1,450",
+      "shopRecord": "Pending",
+      "gatewaySays": "Captured",
+      "reason": "No webhook recorded",
+      "time": "09:26",
+      "doesNotMatch": true,
+      "meaning": "The customer paid, but the shop has no webhook for it. It may never have arrived.",
+      "path": {
+        "gateway": "Gateway captured it",
+        "shop": "Stopped: no webhook recorded"
+      }
+    },
+    {
+      "id": "pay_52",
+      "order": "ORD-10217",
+      "gateway": "Gateway A",
+      "amount": "₹2,600",
+      "shopRecord": "Successful",
+      "gatewaySays": "Captured twice",
+      "reason": "Possible double charge",
+      "time": "08:52",
+      "doesNotMatch": true,
+      "meaning": "The gateway shows two captures for one order. Check with the gateway before refunding.",
+      "path": {
+        "gateway": "Gateway captured it twice",
+        "shop": "Order updated"
+      }
+    },
+    {
+      "id": "pay_47",
+      "order": "ORD-10204",
+      "gateway": "Gateway B",
+      "amount": "₹899",
+      "shopRecord": "Failed",
+      "gatewaySays": "Failed",
+      "reason": "Authentication failed",
+      "time": "08:15",
+      "doesNotMatch": false,
+      "meaning": "The customer did not pass the bank's security check. The order is wrongly marked as paid.",
+      "path": {
+        "gateway": "Stopped: security check failed",
+        "shop": "Order wrongly marked paid"
+      }
+    },
+    {
+      "id": "pay_43",
+      "order": "ORD-10198",
+      "gateway": "Gateway B",
+      "amount": "₹1,799",
+      "shopRecord": "Pending",
+      "gatewaySays": "No answer",
+      "reason": "Gateway did not answer",
+      "time": "07:58",
+      "doesNotMatch": false,
+      "meaning": "The gateway did not answer, so PayTrace cannot say if this was paid. It does not guess.",
+      "path": {
+        "gateway": "No answer from the gateway",
+        "shop": "Order still waiting"
+      }
+    }
+  ],
+  "investigations": [
+    {
+      "order": "ORD-10238",
+      "result": "Collecting evidence",
+      "startedBy": "Ravi",
+      "time": "10:21",
+      "status": "Running",
+      "hasReport": false
+    },
+    {
+      "order": "ORD-10245",
+      "result": "Paid, but webhook processing failed",
+      "startedBy": "Asha",
+      "time": "10:16",
+      "status": "Report ready",
+      "hasReport": true
+    },
+    {
+      "order": "ORD-10190",
+      "result": "Order not found",
+      "startedBy": "Asha",
+      "time": "09:58",
+      "status": "Stopped",
+      "hasReport": false
+    },
+    {
+      "order": "ORD-10231",
+      "result": "Paid, but no webhook recorded",
+      "startedBy": "Asha",
+      "time": "09:44",
+      "status": "Report ready",
+      "hasReport": false
+    },
+    {
+      "order": "ORD-10217",
+      "result": "Possible double charge",
+      "startedBy": "Meera",
+      "time": "09:12",
+      "status": "Report ready",
+      "hasReport": false
+    },
+    {
+      "order": "ORD-10204",
+      "result": "Order marked paid, payment failed",
+      "startedBy": "Ravi",
+      "time": "08:40",
+      "status": "Report ready",
+      "hasReport": false
+    },
+    {
+      "order": "ORD-10176",
+      "result": "No problem found",
+      "startedBy": "Ravi",
+      "time": "08:05",
+      "status": "Report ready",
+      "hasReport": false
+    }
+  ],
+  "steps": [
+    {
+      "name": "Read the shop's records",
+      "by": "Code",
+      "result": "3 records found",
+      "received": "Order number ORD-10245 and the saved schema mapping.",
+      "did": "Ran fixed, read-only queries on the shop database.",
+      "produced": "The order (Pending), payment pay_71 (Pending) and webhook evt_91 (Failed)."
+    },
+    {
+      "name": "Ask the gateway",
+      "by": "Code",
+      "result": "Payment is captured",
+      "received": "Gateway payment ID pay_71.",
+      "did": "Asked the gateway API what it recorded for this payment.",
+      "produced": "Status Captured, ₹2,000, at 10:00:41."
+    },
+    {
+      "name": "Apply fixed rules",
+      "by": "Code",
+      "result": "2 problems found",
+      "received": "The four records collected so far.",
+      "did": "Compared them using rules written in Python. No AI is involved.",
+      "produced": "The order and payment do not match, and webhook processing failed."
+    },
+    {
+      "name": "AI explains it",
+      "by": "AI",
+      "result": "Explanation written",
+      "received": "The four records and two problems, with private details removed.",
+      "did": "Wrote a summary, a probable cause and next steps in plain words.",
+      "produced": "A draft where every fact points to a record ID."
+    },
+    {
+      "name": "Check the AI",
+      "by": "Code",
+      "result": "1 draft rejected, 1 accepted",
+      "received": "The AI's draft.",
+      "did": "Looked up every record ID in the collected evidence. Draft 1 mentioned evt_99, which does not exist, so it was rejected.",
+      "produced": "Draft 2, where all IDs are real. This is the report you see."
+    }
+  ],
+  "connectionTests": [
+    {
+      "name": "Encrypted connection",
+      "why": "Nobody can read the data on its way."
+    },
+    {
+      "name": "Write attempt refused",
+      "why": "Proves PayTrace cannot change your orders."
+    },
+    {
+      "name": "Mapped columns exist",
+      "why": "Your schema mapping still fits your tables."
+    },
+    {
+      "name": "Order lookup uses an index",
+      "why": "Lookups stay fast for your shop."
+    },
+    {
+      "name": "Gateway answered",
+      "why": "PayTrace can confirm payments."
+    }
+  ]
+}

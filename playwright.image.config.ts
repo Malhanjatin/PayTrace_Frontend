@@ -17,7 +17,7 @@ export default defineConfig({
   ...base,
   testDir: "tests",
   // The other browser tests start "next start" themselves, which the image does not have.
-  testMatch: ["e2e/marketing.spec.ts", "e2e/requests.spec.ts", "e2e/session.spec.ts", "image/*.spec.ts"],
+  testMatch: ["e2e/dashboard.spec.ts", "e2e/marketing.spec.ts", "e2e/requests.spec.ts", "e2e/session.spec.ts", "image/*.spec.ts"],
   use: { ...base.use, baseURL: `http://localhost:${APP_PORT}` },
   webServer: [
     {
@@ -29,7 +29,7 @@ export default defineConfig({
       command: [
         `docker run --rm -p 127.0.0.1:${APP_PORT}:3000 --add-host host.docker.internal:host-gateway`,
         "--read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges:true",
-        "-e API_URL -e MOCK_AUTH -e FRONTEND_PROXY_SECRET paytrace-frontend",
+        "-e API_URL -e MOCK_AUTH -e ALLOW_SAMPLE_DATA -e FRONTEND_PROXY_SECRET paytrace-frontend",
       ].join(" "),
       url: `http://localhost:${APP_PORT}/login`,
       reuseExistingServer: false,
@@ -38,6 +38,7 @@ export default defineConfig({
       env: {
         API_URL: `http://host.docker.internal:${API_PORT}`,
         MOCK_AUTH: "false",
+        ALLOW_SAMPLE_DATA: "true",
         FRONTEND_PROXY_SECRET: TEST_PROXY_SECRET,
       },
     },

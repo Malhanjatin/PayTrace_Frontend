@@ -39,8 +39,13 @@
   }
 }
 
-/* Phone: no tagline */
+/* Phone: no tagline, and what is on the right may go to a second row */
 @media (max-width: 40rem) {
+  .withoutTagline {
+    flex-wrap: wrap;
+    row-gap: var(--space-3);
+  }
+
   .tagline {
     display: none;
   }

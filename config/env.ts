@@ -2,8 +2,8 @@ import "server-only";
 import { AppError } from "@/lib/AppError";
 
 /**
- * The only file that reads API_URL, MOCK_AUTH and FRONTEND_PROXY_SECRET, so a
- * setup mistake is always found here. "server-only" makes the build fail if browser code imports it.
+ * The only file that reads API_URL, MOCK_AUTH, FRONTEND_PROXY_SECRET and
+ * ALLOW_SAMPLE_DATA, so a setup mistake is always found here. "server-only" makes the build fail if browser code imports it.
  */
 
 /**
@@ -65,4 +65,13 @@ export function getFrontendProxySecret(): string | null {
     );
   }
   return secret;
+}
+
+/**
+ * Says whether the dashboard may show made-up sample data. Always in development.
+ * In production only with ALLOW_SAMPLE_DATA set to the exact text "true", so nobody
+ * can mistake sample payments for real ones after a forgotten setting.
+ */
+export function isSampleDataAllowed(): boolean {
+  return process.env.NODE_ENV !== "production" || process.env.ALLOW_SAMPLE_DATA === "true";
 }
