@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { ChevronIcon } from "../Icons/Icons";
 import styles from "./SelectField.module.css";
 
 type SelectFieldProps = Omit<ComponentProps<"select">, "className" | "children"> & {
@@ -13,15 +14,20 @@ type SelectFieldProps = Omit<ComponentProps<"select">, "className" | "children">
 /** A list to choose from, inside a table. */
 export function SelectField({ label, options, attention, ...props }: SelectFieldProps) {
   return (
-    <select className={attention ? `${styles.select} ${styles.attention}` : styles.select} aria-label={label} {...props}>
-      {options.map((option) => {
-        const { value, label: text } = typeof option === "string" ? { value: option, label: option } : option;
-        return (
-          <option key={value} value={value}>
-            {text}
-          </option>
-        );
-      })}
-    </select>
+    <span className={styles.field}>
+      <select className={attention ? `${styles.select} ${styles.attention}` : styles.select} aria-label={label} {...props}>
+        {options.map((option) => {
+          const { value, label: text } = typeof option === "string" ? { value: option, label: option } : option;
+          return (
+            <option key={value} value={value}>
+              {text}
+            </option>
+          );
+        })}
+      </select>
+      <span className={styles.arrow}>
+        <ChevronIcon />
+      </span>
+    </span>
   );
 }

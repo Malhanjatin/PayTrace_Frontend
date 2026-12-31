@@ -3,11 +3,11 @@
 .columns {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-5);
+  gap: var(--dashboard-gap);
 }
 
 .columns > * {
-  flex: 1 1 28.75rem;
+  flex: 1 1 30rem;
   min-width: 0;
 }
 
@@ -28,5 +28,5 @@
 }
 
 .main-details > :last-child {
-  flex: 1 1 20rem;
+  flex: 1 1 24rem;
 }

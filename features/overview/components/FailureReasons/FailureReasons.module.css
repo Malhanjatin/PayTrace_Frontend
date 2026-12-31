@@ -2,14 +2,14 @@
 
 .reasons {
   display: grid;
-  gap: 1.0625rem;
+  gap: 1.75rem;
 }
 
 .words {
   display: flex;
   justify-content: space-between;
   gap: var(--space-3);
-  margin-bottom: 0.4375rem;
+  margin-bottom: 0.625rem;
   font-variant-numeric: tabular-nums;
 }
 

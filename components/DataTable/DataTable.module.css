@@ -16,16 +16,16 @@
 }
 
 .medium {
-  min-width: 40rem;
+  min-width: 44rem;
 }
 
 .large {
-  min-width: 55rem;
+  min-width: 64rem;
 }
 
 .table th,
 .table td {
-  padding: 0.8125rem 0.625rem;
+  padding: 1.125rem var(--space-4);
   border-bottom: 1px solid var(--color-track);
   text-align: left;
   vertical-align: middle;
@@ -41,7 +41,7 @@
 }
 
 .table thead th {
-  padding-block: var(--space-2);
+  padding-block: var(--space-3);
   color: var(--color-text-muted);
   font-size: var(--text-xs);
 }

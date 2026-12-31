@@ -2,7 +2,7 @@
 
 .details {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--dashboard-stack);
 }
 
 .soft {
@@ -19,8 +19,12 @@
   display: flex;
   justify-content: space-between;
   gap: 0.875rem;
-  padding-block: 0.5625rem;
+  padding-block: 0.875rem;
   border-bottom: 1px solid var(--color-tinted-line);
+}
+
+.fact:first-child {
+  padding-top: 0;
 }
 
 .fact dd {
@@ -28,7 +32,7 @@
 }
 
 .heading {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
   color: var(--color-link);
   font-size: inherit;
   font-weight: 600;
@@ -65,7 +69,7 @@
   flex-shrink: 0;
   width: 1rem;
   height: 1rem;
-  margin-top: 3px;
+  margin-top: 0.25rem;
   border: 4px solid var(--tone);
   border-radius: var(--radius-full);
 }
@@ -73,12 +77,12 @@
 .line {
   flex: 1;
   width: 3px;
-  min-height: 1.375rem;
+  min-height: 1.75rem;
   background: var(--tone);
 }
 
 .text {
-  padding-bottom: 0.875rem;
+  padding-bottom: 1.25rem;
   font-weight: 500;
 }
 
