@@ -1,5 +1,6 @@
 import { Header } from "@/components/Header/Header";
 import { MainMenu } from "@/components/MainMenu/MainMenu";
+import { Tag } from "@/components/Tag/Tag";
 import { isSampleDataAllowed } from "@/config/env";
 import { LogoutButton } from "@/features/auth/components/LogoutButton/LogoutButton";
 import { SessionGuard } from "@/features/auth/components/SessionGuard/SessionGuard";
@@ -33,7 +34,7 @@ export default async function PrivateLayout({ children }: { children: React.Reac
       <SessionGuard />
       <Header hideTagline nav={<MainMenu items={role === "admin" ? [...PAGES, ...ADMIN_PAGES] : PAGES} />}>
         <div className={styles.account}>
-          {showsSampleData && <span className={styles.sample}>Sample data</span>}
+          {showsSampleData && <Tag tone="sample">Sample data</Tag>}
           <p className={styles.user}>
             <span className={styles.hidden}>Signed in to </span>
             <span className={styles.company}>{companyName}</span>

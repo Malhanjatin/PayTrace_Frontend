@@ -193,6 +193,30 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/ProblemSection/` and the other sections | One section each, with its text |
 | `components/SiteFooter/` | Logo, links and year |
 
+### Dashboard: `features/overview/`, `payments/`, `investigations/`, `mapping/` and `connections/`
+
+Everything here shows made-up data. Buttons work in the browser only: nothing is read, sent or saved.
+
+| File | Job |
+| --- | --- |
+| `overview/components/OverviewBoard/` | Title, period buttons, "Check again", totals and the path of the money |
+| `overview/components/FlowDiagram/` | The animated path of all payments |
+| `overview/components/AiSummary/` | Three texts about today. Fixed text, no AI runs here. |
+| `overview/components/ProblemOrders/` | Table of orders that need attention |
+| `overview/components/DayChart/` | Failed and successful payments per day |
+| `overview/components/FailureReasons/`, `GatewayShares/`, `OrderUpdates/` | The three smaller cards |
+| `payments/components/PaymentsBoard/` | Filters, search and list |
+| `payments/components/PaymentDetails/` | The chosen payment, its path and its meaning |
+| `investigations/client/useSteps.ts` | Plays the five steps one after the other |
+| `investigations/components/InvestigationForm/` | Order number, steps and the link to the report |
+| `investigations/components/StepTracker/` | The five steps, for the form and the report |
+| `investigations/components/PastInvestigations/` | Table of earlier investigations |
+| `investigations/components/PaymentEvents/`, `Explanation/`, `NextSteps/`, `AiLimits/`, `ReportSteps/` | The parts of the report |
+| `mapping/components/MappingForm/` | The lists to match, the preview and "Save mapping" |
+| `mapping/components/TableLinks/` | How the tables connect |
+| `connections/components/ConnectionBoard/` | Title, "Test connection", sources and the safety test |
+| `connections/components/ConnectionDiagram/`, `People/` | What goes where, and who has an account |
+
 ### Shared
 
 | File | Job |
@@ -203,6 +227,10 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/NoData/` | Notice when no data is connected |
 | `components/Logo/` | PayTrace logo and its animation |
 | `components/Card/` | Box for content, with a normal and a compact size |
+| `components/CardHeading/`, `Columns/`, `StatCards/`, `DataTable/`, `ScrollBox/`, `HelpBox/` | Building blocks of the dashboard pages |
+| `components/StatusChip/`, `Tag/`, `Spinner/`, `TextLink/`, `ToggleButton/`, `SelectField/` | Small dashboard parts |
+| `components/TracePath/` | `Trace` plays an animated diagram, `TracePath` draws a line with a dot that follows it |
+| `components/TraceCard/`, `Diagram/` | A card with "Replay the trace", and the frame and boxes of a diagram |
 | `components/Timeline/` | The events of an order, joined by a line |
 | `components/Button/` | Main action button, with a loading state |
 | `components/ButtonLink/` | A link that looks like a button |
@@ -212,6 +240,8 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/Icons/` | All line icons |
 | `config/env.ts` | Reads `API_URL`, `MOCK_AUTH`, `FRONTEND_PROXY_SECRET` and `ALLOW_SAMPLE_DATA` |
 | `lib/server/sample-data/` | Made-up dashboard data, and the functions that pages read it with |
+| `lib/useTimers.ts` | Runs steps after a delay, and stops them when the page closes |
+| `lib/prefersReducedMotion.ts`, `scrollIfBelow.ts`, `formatRupees.ts` | Small helpers for the browser and for amounts |
 | `lib/AppError.ts` | Error class and the list of error codes |
 | `lib/logError.ts` | Writes one line to the server log |
 | `lib/sessionCookie.ts` | Sets, reads and removes the httpOnly cookie with the token |

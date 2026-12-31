@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { Card } from "@/components/Card/Card";
 import { NoData } from "@/components/NoData/NoData";
-import { PageTitle } from "@/components/PageTitle/PageTitle";
+import { TraceCard } from "@/components/TraceCard/TraceCard";
 import { isSampleDataAllowed } from "@/config/env";
 import { requireAdmin, requireSession } from "@/features/auth/server/requireSession";
+import { ConnectionBoard } from "@/features/connections/components/ConnectionBoard/ConnectionBoard";
+import { ConnectionDiagram } from "@/features/connections/components/ConnectionDiagram/ConnectionDiagram";
+import { People } from "@/features/connections/components/People/People";
+import { getConnection } from "@/lib/server/sample-data";
 
 /** Text for the browser tab. It checks the role too, or a member would see the name of the page there. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,12 +18,15 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ConnectionPage() {
   const { companyName } = requireAdmin(await requireSession());
   if (!isSampleDataAllowed()) return <NoData />;
+  const { sources, tests, people } = await getConnection();
   return (
     <>
-      <PageTitle title="Connected, and" accent="read-only.">
-        <p>PayTrace can read {companyName}&apos;s payment tables. It cannot change them.</p>
-      </PageTitle>
-      <Card variant="compact">The connection content comes in part 5.</Card>
+      <ConnectionBoard companyName={companyName} tests={tests} sources={sources}>
+        <TraceCard id="sharing-heading" title="What goes where" note="Nothing is ever sent back to your database.">
+          <ConnectionDiagram companyName={companyName} />
+        </TraceCard>
+      </ConnectionBoard>
+      <People people={people} companyName={companyName} />
     </>
   );
 }

@@ -1,0 +1,32 @@
+/* Columns: two cards that wrap by themselves, without a fixed screen width. */
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+}
+
+.columns > * {
+  flex: 1 1 28.75rem;
+  min-width: 0;
+}
+
+.wide-first > :first-child {
+  flex: 3 1 32.5rem;
+}
+
+.wide-first > :last-child {
+  flex: 2 1 21.25rem;
+}
+
+.main-details {
+  align-items: flex-start;
+}
+
+.main-details > :first-child {
+  flex: 999 1 40rem;
+}
+
+.main-details > :last-child {
+  flex: 1 1 20rem;
+}

@@ -18,17 +18,22 @@
 .accent {
   position: relative;
   display: inline-block;
+  font-size: 1.18em;
+  line-height: 1.05;
+}
+
+.words {
+  display: inline-block;
   /* Room for the slanted end, the tails of letters, and the line */
   padding: 0 0.2em 0.2em 0;
   background: var(--gradient-brand);
   background-clip: text;
   color: transparent;
   font-family: var(--font-serif);
-  font-size: 1.18em;
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
-  line-height: 1.05;
+  animation: reveal 0.9s 0.15s cubic-bezier(0.6, 0, 0.2, 1) backwards;
 }
 
 /* The line, and the ring at its end */
@@ -69,6 +74,17 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(-20% 100% -30% -3%);
+  }
+
+  to {
+    clip-path: inset(-20% -6% -30% -3%);
+  }
 }
 
 @keyframes draw {
@@ -84,6 +100,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .words,
   .accent::before,
   .accent::after {
     animation: none;

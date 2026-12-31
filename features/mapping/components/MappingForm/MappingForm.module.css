@@ -1,0 +1,34 @@
+/* MappingForm: tables of lists, then a preview beside the save button. */
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+.unknown,
+.message {
+  color: var(--color-failed);
+}
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem 2.5rem;
+}
+
+.preview > * {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.save {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Keeps its place, so nothing moves when the message appears */
+.message {
+  min-height: 1.375rem;
+}

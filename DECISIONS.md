@@ -241,6 +241,13 @@ company's name therefore stay as strict as before.
 unless `/auth/me` answers exactly `"role": "admin"`. Members get "Page not found", as for an address that
 does not exist. In mock mode there is one admin and one member account.
 
+### 34. The dashboard is static, and says when a button only plays something
+
+It follows the screens the owner designed. "Check again", "Test connection", "Investigate" and "Save
+mapping" play what would happen, without a request, and the page says that nothing is stored. Details
+that differ from the screens on purpose: form errors are red like on the login page, fields and buttons
+are 48px high, and on a phone a choice scrolls to its details, because they are far below it.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.

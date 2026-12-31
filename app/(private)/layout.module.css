@@ -13,6 +13,34 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
+  font-size: var(--text-body);
+  line-height: 1.4667;
+}
+
+/* The parts of a page arrive one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  .main > * {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .main > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .main > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .main > :nth-child(n + 4) {
+    animation-delay: 0.21s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
 }
 
 /* The right side of the header. The name may shrink, the rest keeps its size. */
@@ -23,17 +51,6 @@
   gap: var(--space-3);
   min-width: 0;
   margin-left: auto;
-}
-
-.sample {
-  flex-shrink: 0;
-  padding: 0.0625rem 0.5625rem;
-  border-radius: var(--radius-full);
-  background: var(--color-failed-tint);
-  color: var(--color-failed);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
 .user {

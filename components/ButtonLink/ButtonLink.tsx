@@ -1,12 +1,13 @@
 import type { ComponentProps } from "react";
 import { ArrowIcon } from "../Icons/Icons";
-import styles from "../Button/Button.module.css";
+import { buttonClass } from "../Button/Button";
 
 type ButtonLinkProps = Omit<ComponentProps<"a">, "className"> & {
   /** Only fixed addresses from our own code. Never pass one that comes from data. */
   href: string;
   /** The same two looks as Button. */
   variant?: "primary" | "secondary";
+  size?: "fit";
 };
 
 /**
@@ -14,12 +15,11 @@ type ButtonLinkProps = Omit<ComponentProps<"a">, "className"> & {
  * something, so screen readers announce the right thing. It shares the styles of
  * Button, so both always look the same.
  */
-export function ButtonLink({ variant = "primary", children, ...props }: ButtonLinkProps) {
-  const isPrimary = variant === "primary";
+export function ButtonLink({ variant = "primary", size, children, ...props }: ButtonLinkProps) {
   return (
-    <a className={isPrimary ? styles.button : `${styles.button} ${styles.secondary}`} {...props}>
+    <a className={buttonClass(variant, size)} {...props}>
       {children}
-      {isPrimary && <ArrowIcon />}
+      {variant === "primary" && !size && <ArrowIcon />}
     </a>
   );
 }

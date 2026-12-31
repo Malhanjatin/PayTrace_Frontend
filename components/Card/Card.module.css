@@ -25,3 +25,20 @@
     padding: var(--space-5);
   }
 }
+
+.ai {
+  border-color: var(--color-ai-line);
+  background: var(--gradient-ai);
+}
+
+.tinted {
+  border-color: var(--color-tinted-line);
+  background: var(--color-tinted);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}

@@ -21,10 +21,11 @@ function readData() {
   return data;
 }
 
-/** Totals, daily counts, reasons and orders with a problem, for the overview. */
+/** Totals, daily counts, reasons, orders with a problem and the AI summary, for the overview. */
 export async function getOverview() {
-  const { totals, flow, days, usualFailedRange, failureReasons, gateways, orderUpdates, problemOrders } = readData();
-  return { totals, flow, days, usualFailedRange, failureReasons, gateways, orderUpdates, problemOrders };
+  const { totals, flow, days, failureReasons, gateways, orderUpdates, problemOrders, aiSummary, usualFailedRange } =
+    readData();
+  return { totals, flow, days, failureReasons, gateways, orderUpdates, problemOrders, aiSummary, usualFailedRange };
 }
 
 /** Today's payments, newest first. */
@@ -37,9 +38,33 @@ export async function getInvestigations() {
   return readData().investigations;
 }
 
+/** The five steps of every investigation, with what they found for ORD-10245. */
+export async function getSteps() {
+  return readData().steps;
+}
+
 /** The report about one order, or null if there is none. Only ORD-10245 has one. */
 export async function getReport(id: string) {
-  const { investigations, steps } = readData();
+  const { investigations, steps, report } = readData();
   const investigation = investigations.find(({ order, hasReport }) => order === id && hasReport);
-  return investigation ? { ...investigation, steps } : null;
+  return investigation ? { ...investigation, ...report, steps } : null;
 }
+
+/** The lists of tables, columns and status values to match, and the orders to check them with. */
+export async function getMapping() {
+  return readData().mapping;
+}
+
+/** Where PayTrace reads from, the safety tests, and the people with an account. */
+export async function getConnection() {
+  return readData().connection;
+}
+
+/* Types for the components that show the data. Import them with "import type". */
+export type Overview = Awaited<ReturnType<typeof getOverview>>;
+export type Payment = Awaited<ReturnType<typeof getPayments>>[number];
+export type Investigation = Awaited<ReturnType<typeof getInvestigations>>[number];
+export type Step = Awaited<ReturnType<typeof getSteps>>[number];
+export type Report = NonNullable<Awaited<ReturnType<typeof getReport>>>;
+export type Mapping = Awaited<ReturnType<typeof getMapping>>;
+export type Connection = Awaited<ReturnType<typeof getConnection>>;

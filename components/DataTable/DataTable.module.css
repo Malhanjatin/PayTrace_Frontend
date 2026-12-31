@@ -1,0 +1,91 @@
+/* DataTable: rows with a thin line between them. */
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.fluid {
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.small {
+  min-width: 17rem;
+}
+
+.medium {
+  min-width: 40rem;
+}
+
+.large {
+  min-width: 55rem;
+}
+
+.table th,
+.table td {
+  padding: 0.8125rem 0.625rem;
+  border-bottom: 1px solid var(--color-track);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table th {
+  font-weight: 500;
+}
+
+/* An order number or a name stays on one line */
+.table:not(.fluid) tbody th {
+  white-space: nowrap;
+}
+
+.table thead th {
+  padding-block: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.table .right {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.table tbody tr:hover {
+  background: var(--color-raised);
+}
+
+.table tbody .selected,
+.table tbody .selected:hover {
+  background: var(--color-selected);
+}
+
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+/* Phone: a small table fits without scrolling */
+@media (width < 600px) {
+  .small th,
+  .small td {
+    padding-inline: 0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr {
+    transition: none;
+  }
+}

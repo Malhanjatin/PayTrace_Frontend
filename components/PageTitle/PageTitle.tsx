@@ -13,15 +13,18 @@ type PageTitleProps = {
 };
 
 /**
- * The top of a dashboard page: the h1, one sentence and the main buttons. A line
- * with an open ring draws itself under the accent, as in the logo.
+ * The top of a dashboard page: the h1, one sentence and the main buttons. The
+ * accent appears from left to right while a line with an open ring draws itself
+ * under it, as in the logo.
  */
 export function PageTitle({ title, accent, children, actions }: PageTitleProps) {
   return (
     <div className={styles.top}>
       <div>
         <h1 className={styles.title}>
-          {title} <span className={styles.accent}>{accent}</span>
+          {title} <span className={styles.accent}>
+            <span className={styles.words}>{accent}</span>
+          </span>
         </h1>
         {children && <div className={styles.intro}>{children}</div>}
       </div>

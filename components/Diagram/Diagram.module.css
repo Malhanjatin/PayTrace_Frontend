@@ -1,0 +1,49 @@
+/* Diagram: text sizes are in the units of the drawing, so they grow and shrink with it. */
+
+.diagram {
+  display: block;
+  width: 100%;
+}
+
+.medium {
+  min-width: 26rem;
+}
+
+.large {
+  min-width: 53.75rem;
+}
+
+.box {
+  fill: var(--color-node);
+  stroke: var(--color-node-line);
+}
+
+.mainBox {
+  fill: var(--color-node-main);
+  stroke: var(--color-accent);
+}
+
+.value {
+  fill: var(--color-text);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.title {
+  fill: var(--color-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.note {
+  fill: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.largeText .title {
+  font-size: 17px;
+}
+
+.largeText .note {
+  font-size: 14px;
+}

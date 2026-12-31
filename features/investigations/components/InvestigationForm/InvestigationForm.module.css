@@ -1,0 +1,71 @@
+/* InvestigationForm: the field and its button, then the steps. */
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.field {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+/* Beside the field, not beside its label */
+.submit {
+  margin-top: 1.875rem;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-track);
+}
+
+/* Always on the page, or screen readers may miss the result. Takes no room while empty. */
+.outcome:empty {
+  margin-top: calc(-1 * var(--space-4));
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 1.125rem 1.25rem;
+  border: 1px solid var(--color-ai-line);
+  border-radius: var(--radius-md);
+  background: var(--color-tinted);
+}
+
+.answer {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.note {
+  color: var(--color-text-soft);
+}
+
+/* The field takes the whole row, so the button is below it */
+@media (width < 600px) {
+  .submit {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .result {
+    animation: arrive 0.35s ease backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}

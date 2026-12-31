@@ -1,7 +1,15 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, test } from "node:test";
-import { getInvestigations, getOverview, getPayments, getReport } from "@/lib/server/sample-data";
+import {
+  getConnection,
+  getInvestigations,
+  getMapping,
+  getOverview,
+  getPayments,
+  getReport,
+  getSteps,
+} from "@/lib/server/sample-data";
 
 const original = { ...process.env };
 afterEach(() => {
@@ -16,7 +24,8 @@ test("production refuses sample data unless it is allowed with the exact text tr
   for (const value of [undefined, "", "false", "TRUE", "1"]) {
     if (value === undefined) delete process.env.ALLOW_SAMPLE_DATA;
     else process.env.ALLOW_SAMPLE_DATA = value;
-    for (const read of [getOverview, getPayments, getInvestigations, () => getReport("ORD-10245")]) {
+    const readers = [getOverview, getPayments, getInvestigations, getSteps, getMapping, getConnection];
+    for (const read of [...readers, () => getReport("ORD-10245")]) {
       await assert.rejects(read, /CONFIG_SAMPLE_DATA_OFF/);
     }
   }
