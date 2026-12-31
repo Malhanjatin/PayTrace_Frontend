@@ -1,0 +1,10 @@
+/* ProblemOrders: orange when the customer has paid and is waiting. */
+
+.finding,
+.waiting {
+  font-weight: 500;
+}
+
+.waiting {
+  color: var(--color-failed);
+}

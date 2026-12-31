@@ -1,0 +1,6 @@
+/* OverviewBoard: the two period buttons stay together. */
+
+.period {
+  display: flex;
+  gap: 0.375rem;
+}

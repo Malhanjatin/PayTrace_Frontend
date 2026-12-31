@@ -1,0 +1,9 @@
+/* ScrollBox: scrolls sideways when its content is too wide. */
+
+.box {
+  /* Keeps hidden labels inside a table from making the page wider */
+  position: relative;
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: var(--space-1);
+}

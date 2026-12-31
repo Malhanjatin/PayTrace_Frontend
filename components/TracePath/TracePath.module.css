@@ -1,0 +1,39 @@
+/* TracePath: the colours of lines and dots. Trace.module.css holds the movement. */
+
+.line {
+  fill: none;
+  stroke: var(--tone);
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+}
+
+.dot {
+  fill: var(--tone);
+}
+
+.accent {
+  --tone: var(--color-accent);
+}
+
+.failed {
+  --tone: var(--color-failed);
+}
+
+.branch {
+  --tone: var(--color-branch);
+}
+
+/* Wide, so it is see-through */
+.flow {
+  --tone: var(--color-accent);
+
+  stroke-opacity: 0.45;
+}
+
+.light {
+  --tone: var(--color-text);
+}
+
+.soft {
+  --tone: var(--color-text-soft);
+}

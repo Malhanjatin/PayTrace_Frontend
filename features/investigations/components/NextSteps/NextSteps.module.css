@@ -1,0 +1,27 @@
+/* NextSteps: the whole row is the area to tap. */
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding-block: 0.625rem;
+  cursor: pointer;
+}
+
+.box {
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: 1px;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.title {
+  display: block;
+  font-weight: 600;
+}
+
+.text {
+  color: var(--color-text-soft);
+}

@@ -11,5 +11,8 @@ export type LoginError =
   | "rate_limited"
   | "unavailable";
 
-/** Who is signed in. Both values come from FastAPI, so show them only as plain text. */
-export type Session = { email: string; companyName: string };
+/** Admins can also open the schema mapping and the connection. */
+export type Role = "admin" | "member";
+
+/** Who is signed in. The values come from FastAPI, so show them only as plain text. */
+export type Session = { email: string; companyName: string; role: Role };

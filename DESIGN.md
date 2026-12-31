@@ -9,7 +9,7 @@ Build new screens from the parts below. Do not copy styles from another componen
 | --- | --- |
 | Colours, fonts, sizes, spacing, radius, shadows, motion | Variables in `app/globals.css` |
 | Reusable parts | `components/` |
-| Page frame for the dashboard | `app/dashboard/layout.tsx` |
+| Page frame for the dashboard | `app/(private)/layout.tsx` |
 | Automatic check | `scripts/check-design.mjs`, part of `npm run lint` |
 
 ## Look
@@ -32,14 +32,14 @@ Build new screens from the parts below. Do not copy styles from another componen
 - **Size:** fields and buttons are `--control-height`. Controls use `--radius-sm`, cards `--radius-lg`.
 - **Spacing:** use the `--space-*` scale, `--field-gap` between fields and `--section-gap`
   before a main button.
-- **Page frame:** `--page-width` and `--page-padding`, the same on every page.
+- **Page frame:** `--page-width` and `--page-padding`. Dashboard pages use the narrower `--dashboard-width`.
 
 ## Components
 
 | Component | Use it for |
 | --- | --- |
-| `Card` | Any box of content. `"panel"` for forms and main content, `"compact"` for supporting content. |
-| `Button` | The main action, with an arrow that moves on hover. `loadingText` shows a spinner and blocks clicks. `variant="secondary"` is a small, quiet button for other actions. |
+| `Card` | Any box of content. `"panel"` for forms and main content, `"compact"` for supporting content and every dashboard card. `tone="ai"` for AI text, `"tinted"` for a purple card, `stack` for even space between the parts. |
+| `Button` | The main action, with an arrow that moves on hover. `loadingText` shows a spinner and blocks clicks. `variant="secondary"` is a small, quiet button for other actions. `size="fit"` is as wide as its text, for beside a heading or field. |
 | `ButtonLink` | A link that looks like `Button`. Use it to go somewhere, and `Button` to do something. |
 | `IconButton` | A button with only an icon. `label` is required. |
 | `TextField` | A text input with label, icon and error message |
@@ -47,10 +47,38 @@ Build new screens from the parts below. Do not copy styles from another componen
 | `Icons` | All line icons. Add new ones here, on the same 24 by 24 grid. |
 | `Timeline` | The events of one order. Takes any number of steps, and turns into a list when narrow. |
 | `Header` | The bar at the top of every page, with the logo. Put a button inside it to show it on the right, and links in `nav`. `logoHref` makes the logo a link. |
+| `MainMenu` | The menu of the signed-in pages. Goes in `nav` of `Header`, with `hideTagline`. |
+| `PageTitle` | The `h1` of a dashboard page, with one gradient accent, a sentence and buttons. |
+| `CardHeading` | The `h2` of a dashboard card, with a sentence and an optional button. |
+| `Columns` | Two cards beside each other, which wrap by themselves. |
+| `StatCards` | A row of large numbers. `problem` makes one orange. |
+| `DataTable` | Every table. It scrolls in its own box when it is too wide. |
+| `ScrollBox` | Anything else that is too wide for a phone. |
+| `Trace` | Plays what is inside it, once in view and again when `run` goes up. Parts say what they do with `data-trace`. |
+| `TracePath`, `TraceDot` | A line that draws itself, and a dot that follows it. Inside `Trace`. |
+| `TraceCard` | A card with a diagram and "Replay the trace". |
+| `Diagram`, `DiagramBox` | The frame and the boxes of an SVG diagram. |
+| `StatusChip` | A status with a coloured dot. `toneOf` picks the colour for a word. |
+| `Tag` | A small label: AI, Code or Sample. |
+| `ToggleButton` | A choice that is on or off, such as a filter. |
+| `SelectField` | A list to choose from, inside a table. |
+| `TextLink` | A link to another dashboard page. |
+| `HelpBox` | Explains the words on a page. |
+| `Spinner` | Beside a word such as "Checking". |
+| `NoData` | Shown instead of a page when no data is connected. |
 | `Logo` | The logo and name. Already inside `Header`. With `href` it is a link that loads the page again. |
 
 `Timeline` and the headline respond to their container. Put `container-type: inline-size` on the
 element around them, as `LoginSidePanel.module.css` does.
+
+## Dashboard
+
+- Text is `--text-body`. Cards are `variant="compact" stack` with a `CardHeading`.
+- Purple means it worked, orange means it needs a person, grey means unknown or waiting. A word
+  always says it too.
+- Text written by AI has both an `AI` and a `Sample` tag.
+- The security policy blocks inline styles. A width that comes from data goes in the `width` attribute
+  of an `<svg>` or `<col>`. Other changing values are set from the browser, as `Trace` does.
 
 ## Public page
 
@@ -95,5 +123,5 @@ These need a person to check:
 - Text contrast is at least 4.5:1, and keyboard focus is visible.
 - The page works from 320px wide, in one column below 900px where columns would be cramped.
 - Movement is 150ms and turned off for people who prefer reduced motion. Longer animation is only
-  for the logo and the timeline, and it stops by itself within 5 seconds. The scroll line moves only
+  for the logo, the timeline, page titles and `Trace`. It never loops, and stops by itself within 8 seconds. The scroll line moves only
   while the visitor scrolls, and the line under a header link takes 250ms.

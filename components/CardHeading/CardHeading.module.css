@@ -1,0 +1,26 @@
+/* CardHeading: words on the left, a button on the right, below each other when narrow. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.875rem;
+}
+
+.words {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.heading {
+  font-size: var(--text-card);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.note {
+  color: var(--color-text-muted);
+}

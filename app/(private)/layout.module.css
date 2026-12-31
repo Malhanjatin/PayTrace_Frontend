@@ -1,0 +1,107 @@
+/* The frame around every signed-in page. */
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  max-width: var(--dashboard-width);
+  margin-inline: auto;
+  padding: var(--space-4) var(--page-padding) var(--space-7);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  font-size: var(--text-body);
+  line-height: 1.4667;
+}
+
+/* The parts of a page arrive one after the other */
+@media (prefers-reduced-motion: no-preference) {
+  .main > * {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+
+  .main > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .main > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .main > :nth-child(n + 4) {
+    animation-delay: 0.21s;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+/* The right side of the header. The name may shrink, the rest keeps its size. */
+.account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  min-width: 0;
+  margin-left: auto;
+}
+
+.user {
+  display: grid;
+  min-width: 0;
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  text-align: right;
+}
+
+.company,
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.company {
+  font-weight: 600;
+}
+
+.email {
+  color: var(--color-text-muted);
+}
+
+/* For screen readers only */
+.hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.footer {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Phone: a row of its own below the logo and the menu button */
+@media (width < 600px) {
+  .account {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+
+  .user {
+    flex: 1;
+    text-align: left;
+  }
+}

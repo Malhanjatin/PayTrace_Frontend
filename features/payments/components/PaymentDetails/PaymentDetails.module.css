@@ -1,0 +1,92 @@
+/* PaymentDetails: facts, then the path of the payment from top to bottom. */
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.soft {
+  color: var(--color-text-soft);
+}
+
+.amount {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.286;
+}
+
+.fact {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.875rem;
+  padding-block: 0.5625rem;
+  border-bottom: 1px solid var(--color-tinted-line);
+}
+
+.fact dd {
+  text-align: right;
+}
+
+.heading {
+  margin-bottom: var(--space-1);
+  color: var(--color-link);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.path {
+  padding-top: 0.375rem;
+}
+
+.stop {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.ok {
+  --tone: var(--color-accent);
+}
+
+.failed {
+  --tone: var(--color-failed);
+}
+
+.waiting {
+  --tone: var(--color-waiting-mark);
+}
+
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ring {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin-top: 3px;
+  border: 4px solid var(--tone);
+  border-radius: var(--radius-full);
+}
+
+.line {
+  flex: 1;
+  width: 3px;
+  min-height: 1.375rem;
+  background: var(--tone);
+}
+
+.text {
+  padding-bottom: 0.875rem;
+  font-weight: 500;
+}
+
+.stop:last-child .text {
+  padding-bottom: 0;
+}
+
+.meaning {
+  color: var(--color-text);
+  line-height: 1.6;
+}

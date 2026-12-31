@@ -42,7 +42,7 @@ export async function signIn(page: Page, email: string, path = "/login") {
   await page.getByLabel("Work email").fill(email);
   await page.getByLabel("Password", { exact: true }).fill(PASSWORD);
   await button.click();
-  await expect(page.getByRole("heading", { name: "Dashboard" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sign out" })).toBeVisible();
 }
 
 /** Clicks "Sign out" as soon as the button works. */

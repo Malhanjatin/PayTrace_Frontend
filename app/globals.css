@@ -7,6 +7,7 @@
   /* Surfaces, from furthest back to closest */
   --color-bg: #0c0c0e;
   --color-raised: #1d1d22;
+  --color-selected: #25232f;
   --color-field: #0c0c0e;
 
   /* Card surface and border: slightly lighter at the top, like light from above */
@@ -39,6 +40,37 @@
   --color-failed: #f0965a;
   --color-failed-tint: rgb(240 150 90 / 14%);
 
+  /* Dashboard: marks in charts and beside a status */
+  --color-ok-mark: #7c6cf0;
+  --color-late-mark: #b3a9ff;
+  --color-retry-mark: #5f8fe0;
+  --color-failed-mark: #d9824a;
+  --color-waiting-mark: #71717a;
+  --color-track: #26262c;
+
+  /* Dashboard: links, chosen things and soft text */
+  --color-link: #a79cff;
+  --color-link-hover: #cbc4ff;
+  --color-text-soft: #d0d0d6;
+  --color-chosen: #2c2545;
+  --color-chosen-line: #5a4fa0;
+
+  /* Dashboard: boxes with a meaning. AI, supporting purple, a problem, and a sunken box. */
+  --gradient-ai: linear-gradient(110deg, #231b1a, #1c1930 55%);
+  --color-ai-line: #443c70;
+  --color-tinted: #1b1928;
+  --color-tinted-line: #3b3560;
+  --color-problem: #241a14;
+  --color-problem-line: #6b4328;
+  --color-problem-fill: #3a2618;
+  --color-well: #0f0f12;
+
+  /* Dashboard: diagrams */
+  --color-node: #1b1b20;
+  --color-node-line: #3b3b45;
+  --color-node-main: #262140;
+  --color-branch: #5c5c68;
+
   /* Form errors */
   --color-error: #f87171;
   --color-error-ring: rgb(248 113 113 / 30%);
@@ -63,12 +95,18 @@
   --font-serif: var(--font-instrument-serif), Georgia, serif;
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
+  --text-body: 0.9375rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
+  --text-card: 1.25rem;
   --text-logo: 1.5rem;
   --text-title: 1.75rem;
+  --text-stat: 2.125rem;
   /* Follows the width of its container (cqi), so each headline sentence stays on one line */
   --text-display: clamp(1.25rem, 7.4cqi, 3.5rem);
+
+  /* The h1 of a dashboard page */
+  --text-heading: clamp(1.75rem, 3.2vw, 2.625rem);
 
   /* Section headings on the public page */
   --text-section: clamp(1.75rem, 3.6vw, 2.75rem);
@@ -85,6 +123,8 @@
 
   /* Page frame, shared by every page */
   --page-width: 88rem;
+  /* The dashboard is narrower, so table rows stay easy to follow */
+  --dashboard-width: calc(74rem + 2 * var(--page-padding));
   --page-padding: clamp(1rem, 4vw, 3rem);
 
   /* Height of the header that stays at the top, and the space between sections */
@@ -171,7 +211,8 @@ body::after {
 }
 
 button,
-input {
+input,
+select {
   color: inherit;
   font: inherit;
 }

@@ -1,0 +1,79 @@
+/* PaymentEvents: a line from left to right. Narrow: two in a row, then one. */
+
+.events {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem 0;
+}
+
+.event {
+  display: grid;
+  flex: 1 1 11.25rem;
+  gap: 0.5625rem;
+  min-width: 0;
+}
+
+.rail {
+  display: flex;
+  align-items: center;
+}
+
+.circle {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.625rem;
+  height: 2.625rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  background: var(--color-node-main);
+  color: var(--color-link);
+}
+
+.failed .circle {
+  border-color: var(--color-failed);
+  background: var(--color-problem-fill);
+  color: var(--color-failed);
+}
+
+.halo {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-failed);
+  border-radius: var(--radius-full);
+}
+
+.track {
+  flex: 1;
+  height: 3px;
+  margin-inline: var(--space-2);
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.line {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-accent);
+}
+
+.toFailure {
+  background: linear-gradient(90deg, var(--color-accent), var(--color-failed));
+}
+
+.time {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.failed .text {
+  color: var(--color-failed);
+}

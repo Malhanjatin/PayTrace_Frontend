@@ -36,6 +36,7 @@ export default defineConfig({
       env: {
         API_URL: `http://127.0.0.1:${API_PORT}`,
         MOCK_AUTH: "false",
+        ALLOW_SAMPLE_DATA: "true",
         FRONTEND_PROXY_SECRET: TEST_PROXY_SECRET,
       },
     },

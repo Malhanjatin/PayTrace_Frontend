@@ -1,0 +1,108 @@
+/* PageTitle: heading on the left, buttons on the right, below each other when narrow. */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.title {
+  font-size: var(--text-heading);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+}
+
+.accent {
+  position: relative;
+  display: inline-block;
+  font-size: 1.18em;
+  line-height: 1.05;
+}
+
+.words {
+  display: inline-block;
+  /* Room for the slanted end, the tails of letters, and the line */
+  padding: 0 0.2em 0.2em 0;
+  background: var(--gradient-brand);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  animation: reveal 0.9s 0.15s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+
+/* The line, and the ring at its end */
+.accent::before,
+.accent::after {
+  content: "";
+  position: absolute;
+}
+
+.accent::before {
+  right: 0.75rem;
+  bottom: 0.1875rem;
+  left: 0;
+  height: 2px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-brand);
+  transform-origin: left;
+  animation: draw 0.9s 0.3s ease-in-out backwards;
+}
+
+.accent::after {
+  right: 0.125rem;
+  bottom: -0.0625rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--color-accent);
+  border-radius: var(--radius-full);
+  animation: pop 0.35s 1.1s ease-out backwards;
+}
+
+.intro {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(-20% 100% -30% -3%);
+  }
+
+  to {
+    clip-path: inset(-20% -6% -30% -3%);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .words,
+  .accent::before,
+  .accent::after {
+    animation: none;
+  }
+}

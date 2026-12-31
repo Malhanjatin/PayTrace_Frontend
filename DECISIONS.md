@@ -225,6 +225,29 @@ page at that section, so there is one page to maintain and `/login` stays where 
 through every section; clicking a link does. This replaces the sentence in decision 17 that the header
 has no menu.
 
+### 32. The dashboard shows sample data, and says so
+
+FastAPI has no orders or reports yet, so the dashboard shows made-up data to test the login and to show
+clients. Every page says "Sample data". In production it is off unless `ALLOW_SAMPLE_DATA=true`, and the
+server log then has a warning. Pages read it only through functions in `lib/server/sample-data/`, so each
+function can later ask FastAPI instead.
+
+The company name in the sample text is the signed-in company's own. The tests that look for another
+company's name therefore stay as strict as before.
+
+### 33. Nobody is an admin until FastAPI says so
+
+`/mapping` and `/connection` are for admins. FastAPI does not send a role yet, so everyone is a member
+unless `/auth/me` answers exactly `"role": "admin"`. Members get "Page not found", as for an address that
+does not exist. In mock mode there is one admin and one member account.
+
+### 34. The dashboard is static, and says when a button only plays something
+
+It follows the screens the owner designed. "Check again", "Test connection", "Investigate" and "Save
+mapping" play what would happen, without a request, and the page says that nothing is stored. Details
+that differ from the screens on purpose: form errors are red like on the login page, fields and buttons
+are 48px high, and on a phone a choice scrolls to its details, because they are far below it.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.

@@ -4,6 +4,9 @@ import { findSection, PAGE_ADDRESS, SECTIONS, type SectionId } from "../content"
 /** How long the page must stand still before the address is updated, in milliseconds. */
 const SETTLE_TIME = 150;
 
+/** How long a glide may take to begin after a click, on a slow computer, in milliseconds. */
+const START_TIME = 1000;
+
 /** Sent when a section link is clicked, because the page does not always scroll then. */
 const ADDRESS_CHANGE = "paytrace:address";
 
@@ -84,6 +87,7 @@ function handleClick(event: MouseEvent) {
  */
 export function keepAddressInStep() {
   let timer: ReturnType<typeof setTimeout> | undefined;
+  let frame = 0;
 
   /** Writes the address, if it is not right already. */
   function update() {
@@ -99,16 +103,52 @@ export function keepAddressInStep() {
     timer = setTimeout(update, SETTLE_TIME);
   }
 
+  /**
+   * Goes to the section in the address when Back or Forward is pressed. It jumps there,
+   * which also ends a glide that is still going on.
+   */
+  function handleHistory() {
+    // Or the wait after an earlier scroll could end now, and write the old section into the address.
+    schedule();
+    const id = sectionInAddress(window.location)?.id;
+    const section = id && document.getElementById(id);
+    /** Goes straight to the section, or to the top. */
+    const jump = () => {
+      if (section) section.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    jump();
+    // A glide that was going on can still move the page for one more frame in Chrome.
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => (frame = requestAnimationFrame(jump)));
+  }
+
+  // The browser would go back to the point it remembers. That is wrong when Back is
+  // pressed in the middle of a glide, so on this page the address decides instead.
+  window.history.scrollRestoration = "manual";
+
+  /** Leaves the address alone until the glide begins. Its first scroll event starts the normal wait. */
+  function waitForGlide() {
+    clearTimeout(timer);
+    timer = setTimeout(update, START_TIME);
+  }
+
   // Before the page has loaded, the browser may not have jumped to the section in the address yet.
   if (document.readyState === "complete") schedule();
   else window.addEventListener("load", schedule, { once: true });
   window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("popstate", handleHistory);
+  window.addEventListener(ADDRESS_CHANGE, waitForGlide);
   document.addEventListener("click", handleClick);
 
   return () => {
     clearTimeout(timer);
+    cancelAnimationFrame(frame);
+    window.history.scrollRestoration = "auto";
     window.removeEventListener("load", schedule);
     window.removeEventListener("scroll", schedule);
+    window.removeEventListener("popstate", handleHistory);
+    window.removeEventListener(ADDRESS_CHANGE, waitForGlide);
     document.removeEventListener("click", handleClick);
   };
 }

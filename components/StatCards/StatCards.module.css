@@ -1,0 +1,56 @@
+/* StatCards: four cards in a row, then two, then one. */
+
+.cards {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (width >= 600px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1000px) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.card {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 1.125rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background:
+    var(--gradient-panel) padding-box,
+    var(--gradient-edge) border-box;
+}
+
+.problem {
+  border-color: var(--color-problem-line);
+  background: var(--color-problem);
+}
+
+.label {
+  color: var(--color-text-muted);
+}
+
+.problem .label {
+  color: var(--color-failed);
+}
+
+.value {
+  font-size: var(--text-stat);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.235;
+}
+
+.note {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

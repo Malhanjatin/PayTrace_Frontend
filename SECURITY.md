@@ -61,6 +61,8 @@ user's own token and handles a 404 correctly.
 | Area | Enforced in | Checked by |
 | --- | --- | --- |
 | Session on private pages | `features/auth/server/requireSession.ts` | `routes.test.ts`, `session.spec.ts` |
+| Admin pages | `requireAdmin` in `requireSession.ts` | `sampleData.test.ts`, `dashboard.spec.ts` |
+| Sample data off in production | `isSampleDataAllowed` in `config/env.ts` | `sampleData.test.ts`, `sampleData.spec.ts` |
 | Token only in the cookie | `lib/sessionCookie.ts` | `session.spec.ts` |
 | Logout and change of user | `app/api/logout/route.ts`, `features/auth/client/sessionChange.ts` | `session.spec.ts` |
 | No tenant id, fixed address, no caching | `lib/getPrivate.ts`, `lib/callFastApi.ts` | `getPrivate.test.ts`, lint |

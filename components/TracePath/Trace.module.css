@@ -1,0 +1,125 @@
+/* Trace: the movement of its parts. Without .play, or with reduced motion, all parts are finished. */
+
+/* Only visible while it moves */
+.area [data-trace="dot"],
+.area [data-trace="halo"] {
+  opacity: 0;
+}
+
+.area [data-trace="pop"],
+.area [data-trace="halo"] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.area [data-trace="grow-right"] {
+  transform-origin: left;
+}
+
+.area [data-trace="grow-down"] {
+  transform-origin: top;
+}
+
+.area [data-trace="grow-up"] {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .play [data-trace="line"] {
+    animation: line 1.1s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+  }
+
+  .play [data-trace="dot"] {
+    animation: dot 2s cubic-bezier(0.45, 0, 0.4, 1) backwards;
+  }
+
+  .play [data-trace="pop"] {
+    animation: pop 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+  }
+
+  .play [data-trace="halo"] {
+    animation: halo 1.3s ease-out 3;
+  }
+
+  .play [data-trace="fade"] {
+    animation: fade 0.5s ease backwards;
+  }
+
+  .play [data-trace="grow-right"] {
+    animation: grow-right 0.55s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+  }
+
+  .play [data-trace="grow-down"] {
+    animation: grow-down 0.4s ease backwards;
+  }
+
+  .play [data-trace="grow-up"] {
+    animation: grow-down 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+}
+
+@keyframes line {
+  from {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 1.1;
+  }
+
+  to {
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes dot {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  8%,
+  88% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes halo {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.6);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes grow-right {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}

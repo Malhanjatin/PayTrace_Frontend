@@ -1,6 +1,6 @@
 # PayTrace
 
-Next.js App Router frontend, TypeScript strict mode, normal CSS. The public page with login (`/login`) and a dashboard placeholder exist.
+Next.js App Router frontend, TypeScript strict mode, normal CSS. The public page with login (`/login`) and a dashboard with sample data exist.
 
 @AGENTS.md
 
@@ -15,7 +15,8 @@ structure, login or styling.
 - `features/<name>/`: `components/`, `client/` (browser) and `server/` (server only).
 - `components/`: the design system. Use `Card`, `Button`, `ButtonLink`, `IconButton`, `TextField`, `Alert`,
   `Timeline`, `Icons`, `Header` and `Logo` instead of writing new versions.
-- `config/env.ts`: the only place that reads `API_URL`, `MOCK_AUTH` and `FRONTEND_PROXY_SECRET`.
+- `config/env.ts`: the only place that reads `API_URL`, `MOCK_AUTH`, `FRONTEND_PROXY_SECRET` and `ALLOW_SAMPLE_DATA`.
+- `lib/server/sample-data/`: made-up dashboard data. Pages read it only through its functions.
 - `lib/`: helpers that belong to no feature. Call FastAPI only through `getPrivate` or `callFastApi`.
 - `tests/`: `unit/`, `e2e/` (browser) and `support/`.
 - Features do not import from `app/` or from each other.

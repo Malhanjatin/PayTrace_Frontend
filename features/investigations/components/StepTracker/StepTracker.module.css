@@ -1,0 +1,156 @@
+/* StepTracker: a line with a ring that moves on, above one card per step. */
+
+.progress {
+  --done: 0%;
+
+  position: relative;
+  height: var(--space-1);
+  margin: 0.375rem var(--space-2);
+  border-radius: 2px;
+  background: var(--color-track);
+}
+
+.progress[data-done="1"] {
+  --done: 20%;
+}
+
+.progress[data-done="2"] {
+  --done: 40%;
+}
+
+.progress[data-done="3"] {
+  --done: 60%;
+}
+
+.progress[data-done="4"] {
+  --done: 80%;
+}
+
+.progress[data-done="5"] {
+  --done: 100%;
+}
+
+.line {
+  display: block;
+  width: var(--done);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--gradient-brand);
+  transition: width 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.ring {
+  position: absolute;
+  top: -0.375rem;
+  left: var(--done);
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
+  border: 4px solid var(--color-text);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  transition: left 0.7s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(11.875rem, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+.step:hover {
+  border-color: var(--color-field-border);
+}
+
+.step[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-tinted);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.125rem;
+  height: 2.125rem;
+  border: 1.5px solid var(--color-field-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.done .circle {
+  border-color: var(--color-accent);
+  background: var(--color-node-main);
+  color: var(--color-link);
+}
+
+.now .circle {
+  border-color: var(--color-failed);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.result {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.done .result {
+  color: var(--color-text-soft);
+}
+
+.now .result {
+  color: var(--color-failed);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1.125rem 1.75rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--color-well);
+}
+
+.factTitle {
+  color: var(--color-link);
+  font-weight: 600;
+}
+
+.factText {
+  color: var(--color-text-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line,
+  .ring,
+  .step {
+    transition: none;
+  }
+}

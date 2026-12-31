@@ -1,0 +1,20 @@
+/* AiLimits: four short lists. */
+
+.limits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 1.25rem 1.75rem;
+}
+
+.title {
+  margin-bottom: var(--space-1);
+  font-size: inherit;
+  font-weight: 600;
+}
+
+.items {
+  padding-left: 1.25rem;
+  color: var(--color-text-soft);
+  line-height: 1.733;
+  list-style: disc;
+}

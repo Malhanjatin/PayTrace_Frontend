@@ -1,0 +1,62 @@
+/* GatewayShares: one bar per gateway, split into worked, failed and waiting. */
+
+.gateways {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.gateway {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.words {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.name {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.share {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  height: 1.125rem;
+  border-radius: var(--space-1);
+}
+
+.bar > * {
+  height: 100%;
+}
+
+.ok {
+  background: var(--color-ok-mark);
+}
+
+.failed {
+  background: var(--color-failed-mark);
+}
+
+.waiting {
+  flex: 1;
+  /* So a small number of waiting payments does not vanish */
+  min-width: 3px;
+  background: var(--color-waiting-mark);
+}
+
+.counts {
+  color: var(--color-text-muted);
+}

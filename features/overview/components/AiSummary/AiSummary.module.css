@@ -1,0 +1,52 @@
+/* AiSummary: three texts beside each other, below each other when narrow. */
+
+.top,
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.top {
+  justify-content: space-between;
+}
+
+.heading h2 {
+  font-size: var(--text-card);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.4;
+}
+
+.icon {
+  display: flex;
+  color: var(--color-link);
+}
+
+.items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+  gap: 1.125rem var(--space-6);
+}
+
+.title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.text {
+  margin-top: var(--space-1);
+  color: var(--color-text-soft);
+}
+
+.small {
+  color: var(--color-text-soft);
+  font-size: var(--text-sm);
+}
+
+.limits {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-ai-line);
+}

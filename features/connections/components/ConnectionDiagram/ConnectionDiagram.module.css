@@ -1,0 +1,8 @@
+/* ConnectionDiagram: the words beside the lines. */
+
+.label {
+  fill: var(--color-link);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+}

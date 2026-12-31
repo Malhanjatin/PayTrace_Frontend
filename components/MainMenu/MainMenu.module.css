@@ -1,0 +1,71 @@
+/* MainMenu: links in a row, or a button with a list below the header on small screens.
+   The container is the header. See Header.module.css. */
+
+.list {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.link {
+  display: block;
+  padding: 0.6875rem 0.8125rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.link:hover,
+.link[aria-current] {
+  background: var(--color-selected);
+  color: var(--color-text);
+}
+
+.toggle {
+  display: none;
+}
+
+@container header (width < 70rem) {
+  /* At the end of the header, after the account */
+  .menu {
+    order: 1;
+  }
+
+  .toggle {
+    display: block;
+  }
+
+  .list {
+    position: absolute;
+    z-index: 1;
+    inset: calc(100% + var(--space-2)) 0 auto;
+    display: none;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-raised);
+    box-shadow: var(--shadow-card);
+  }
+
+  .open {
+    display: grid;
+  }
+}
+
+/* Phone: the account has a row of its own, so the button stays beside the logo */
+@media (width < 600px) {
+  .menu {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link {
+    transition: none;
+  }
+}
