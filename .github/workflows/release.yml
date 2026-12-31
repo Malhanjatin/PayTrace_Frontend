@@ -76,6 +76,7 @@ jobs:
     environment: production
     # This job runs no code from the project, because it may write.
     permissions:
+      contents: read
       packages: write
     steps:
       - name: Move the "production" name to the checked image

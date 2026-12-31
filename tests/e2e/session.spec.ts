@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { PASSWORD, signIn, signOut } from "./helpers";
+import { clickSignOut, PASSWORD, signIn, signOut, waitForSessionGuard, watchSessionGuard } from "./helpers";
 
 const COOKIE = "paytrace_session";
 
@@ -78,14 +78,18 @@ test("Shop B sees nothing from Shop A after a change of user", async ({ page, co
 test("signing out in one tab updates the others", async ({ page, context }) => {
   await signIn(page, "ana@shop-a.test");
   const other = await context.newPage();
+  await watchSessionGuard(other);
   await other.goto("/dashboard");
   await expect(other.getByText("Signed in to Shop A")).toBeVisible();
+  await waitForSessionGuard(other);
   await signOut(page);
   await expect(other).toHaveURL("/login");
 });
 
 test("a page restored from memory is loaded again", async ({ page }) => {
+  await watchSessionGuard(page);
   await signIn(page, "ana@shop-a.test");
+  await waitForSessionGuard(page);
   const reloaded = page.waitForEvent("load");
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
   await reloaded;
@@ -94,7 +98,7 @@ test("a page restored from memory is loaded again", async ({ page }) => {
 test("a failed sign out says so", async ({ page }) => {
   await signIn(page, "ana@shop-a.test");
   await page.route("/api/logout", (route) => route.abort());
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await clickSignOut(page);
   await expect(page.getByText("You are still signed in. Try again.")).toBeVisible();
 });
 

@@ -81,6 +81,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run the browser tests against the image
         run: npm run test:image
+      - name: Keep the browser test report when a test fails
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: playwright-report-image
+          path: playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Save the tested image as a file
         run: docker save --output image.tar paytrace-frontend
       - name: Fail on secrets, and on high and critical problems that have a fix
@@ -149,6 +157,8 @@ jobs:
     timeout-minutes: 10
     # This job runs no code from the project or its packages, because it may write.
     permissions:
+      # GitHub needs this to link the image to the repository.
+      contents: read
       packages: write
       # Both are needed to sign the image.
       id-token: write

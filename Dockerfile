@@ -22,6 +22,8 @@ RUN BUILD_STANDALONE=true npm run build
 
 # 3. The image that runs. It has no source code, build tools or package manager.
 FROM base AS run
+# Links the published image to this repository. Without it GitHub may refuse the image.
+LABEL org.opencontainers.image.source=https://github.com/Malhanjatin/PayTrace_Frontend
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0
 # Security updates that are newer than the Node image. npm and yarn are not needed to run.
 RUN apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
