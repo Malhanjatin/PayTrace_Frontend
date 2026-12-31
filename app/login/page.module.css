@@ -1,19 +1,24 @@
-/* Layout of the /login page: side panel and form in two columns, or one column on small screens. */
+/* Layout of the /login page: the first screen, then the sections below it. */
 
 .page {
-  display: grid;
-  /* Space under the header follows the screen height, within limits */
-  gap: clamp(2rem, 6vh, 4rem);
   max-width: var(--page-width);
   margin-inline: auto;
-  padding: var(--space-5) var(--page-padding) var(--space-7);
+  padding-inline: var(--page-padding);
 }
 
-.main {
+/* Side panel and form in two columns, or one column on small screens */
+.firstScreen {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(23rem, 36vw, 27.5rem);
+  /* Shares spare height in a tall window between top and bottom */
+  align-content: center;
   align-items: center;
   gap: clamp(2.5rem, 5.5vw, 6rem);
+  /* Fills the window, so the next section starts only after scrolling */
+  min-height: calc(100svh - var(--header-height));
+  /* Space under the header follows the screen height, within limits. Below, half a section space;
+     the other half is in .sections. */
+  padding-block: clamp(2rem, 6vh, 4rem) calc(var(--section-space) / 2);
 }
 
 /* The form comes first in the HTML, and sits on the right on wide screens. */
@@ -22,16 +27,19 @@
   grid-row: 1;
 }
 
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--section-space);
+  padding-block: calc(var(--section-space) / 2) var(--section-space);
+}
+
 /* Tablet and phone: one column with the form first */
 @media (width < 900px) {
-  .page {
-    gap: var(--space-6);
-    padding-block: var(--space-4) var(--space-7);
-  }
-
-  .main {
+  .firstScreen {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-7);
+    padding-top: var(--space-6);
   }
 
   .form {

@@ -1,0 +1,25 @@
+/* ProblemSection: three cards in a row, two on tablets, one on phones. */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (width < 900px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* The third card fills its row, so no empty place is left */
+  .cards > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width < 600px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

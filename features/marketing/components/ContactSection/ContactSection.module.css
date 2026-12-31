@@ -1,0 +1,18 @@
+/* ContactSection: the button and the note below it. */
+
+.button {
+  max-width: 16rem;
+}
+
+/* As wide as the sign-in button on a phone */
+@media (width < 600px) {
+  .button {
+    max-width: none;
+  }
+}
+
+.note {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

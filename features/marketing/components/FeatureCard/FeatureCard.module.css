@@ -1,0 +1,39 @@
+/* FeatureCard: what is inside the card. Card brings the surface and padding. */
+
+/* The same round shape as a step in Timeline, a little larger */
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid;
+  border-radius: var(--radius-full);
+}
+
+.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.problem {
+  background: var(--color-failed-tint);
+  color: var(--color-failed);
+}
+
+.solution {
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+}
+
+.title {
+  margin-top: var(--space-5);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.text {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}

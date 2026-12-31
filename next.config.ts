@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { PAGE_ADDRESS, SECTIONS } from "./features/marketing/content";
 
 /**
  * Security headers for every response. The Content-Security-Policy is not here,
@@ -29,6 +30,17 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // Source maps would let anyone read our original code.
   productionBrowserSourceMaps: false,
+  /**
+   * /about, /help and the other sections are parts of one page. These lead there, and the page then
+   * shows the short address again. Only the addresses in our own list, so nothing else changes.
+   */
+  async redirects() {
+    return SECTIONS.map(({ id }) => ({
+      source: `/${id}`,
+      destination: `${PAGE_ADDRESS}#${id}`,
+      permanent: false,
+    }));
+  },
   /** Adds the headers above, and stops API responses from being stored anywhere. */
   async headers() {
     return [

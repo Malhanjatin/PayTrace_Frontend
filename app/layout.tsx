@@ -38,7 +38,8 @@ export const metadata: Metadata = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   await connection();
   return (
-    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
+    // The data attribute tells Next.js to jump, not glide, when moving to another page.
+    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${instrumentSerif.variable}`}>
       {/* Browser extensions such as ColorZilla add attributes to <body> before React loads.
           This hides that warning for <body> itself. Everything inside it is still checked. */}
       <body suppressHydrationWarning>{children}</body>

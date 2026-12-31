@@ -212,6 +212,19 @@ The release does not trust that the earlier steps worked. It checks the test res
 the approval rule again, and treats a missing answer as "no". Images are compared by digest, because a
 name such as `main` can be moved to another image.
 
+### 31. The product story is on the login page
+
+People who sign in need only the first screen, so it stays as it was. Visitors who do not know PayTrace
+scroll down. The sections are in their own feature, `features/marketing/`, and `app/login/page.tsx`
+puts both together, so neither feature depends on the other.
+
+Only the menu, the section links and the "Sign in" link use browser code. The header turns solid and
+the scroll line draws itself with CSS, and the help questions use the browser's own `<details>`. The
+address follows the section being read, such as `/about`. Opening that address leads to the same
+page at that section, so there is one page to maintain and `/login` stays where sign-out leads. Scrolling adds nothing to the history, so Back does not step
+through every section; clicking a link does. This replaces the sentence in decision 17 that the header
+has no menu.
+
 ## Still open
 
 - The AI feature shown on the login page is not built yet.

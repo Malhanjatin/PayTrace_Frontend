@@ -2,7 +2,7 @@
 
 PayTrace helps company support and engineering teams find out why a paid order is stuck.
 
-Only the login page exists so far. `/dashboard` is a placeholder that needs a login.
+`/login` is the public page: signing in on the first screen, and what PayTrace is below it. `/dashboard` is a placeholder that needs a login.
 
 - [DESIGN.md](DESIGN.md) describes the design every page uses, and the parts to build with.
 - [DECISIONS.md](DECISIONS.md) explains why the frontend is built this way.
@@ -124,6 +124,7 @@ features/auth/    Everything about signing in
   components/     What the user sees
   client/         Logic that runs in the browser
   server/         Logic that runs only on the server
+features/marketing/ The public sections below the sign-in form
 components/       The design system: UI used by every feature
 config/           Environment variables
 lib/              Helpers that belong to no feature
@@ -138,10 +139,11 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | File | Job |
 | --- | --- |
 | `page.tsx` | `/` sends visitors to `/login` |
-| `login/page.tsx` | `/login` places the logo, form and side panel |
-| `login/page.module.css` | Two columns on wide screens, one on small screens |
+| `login/page.tsx` | `/login` places the header, form, side panel, sections and footer |
+| `login/page.module.css` | The first screen in one or two columns, and the space between sections |
 | `dashboard/layout.tsx` | Frame around every dashboard page: logo, sign out, width and spacing |
 | `dashboard/page.tsx` | `/dashboard` placeholder. Needs a login. |
+| `next.config.ts` (main folder) | Sends `/about`, `/help` and the other sections to that part of `/login` |
 | `api/login/route.ts` | `POST /api/login`, the address the form calls |
 | `api/logout/route.ts` | `POST /api/logout`, removes the session cookie |
 | `not-found.tsx` | Page for addresses that do not exist |
@@ -171,6 +173,22 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `server/authResult.ts` | Type returned by both login methods |
 | `types.ts` | Types used by both browser and server |
 
+### Public page: `features/marketing/`
+
+| File | Job |
+| --- | --- |
+| `content.ts` | Section names and links, and the contact email address |
+| `components/SiteHeader/` | Header with links that stays at the top |
+| `client/currentSection.ts` | Finds the section being read and keeps the address the same |
+| `components/SectionLinks/` | The links in the header, with the current one marked. Runs in the browser. |
+| `components/ScrollLine/` | The line that draws itself down the page while scrolling |
+| `components/MobileMenu/` | Menu button and list for small screens. Runs in the browser. |
+| `components/SignInLink/` | "Sign in" in the header when the form is out of view. Runs in the browser. |
+| `components/Section/` | Heading, text and layout shared by every section |
+| `components/FeatureCard/` | Card with an icon, for Problem and Product |
+| `components/ProblemSection/` and the other sections | One section each, with its text |
+| `components/SiteFooter/` | Logo, links and year |
+
 ### Shared
 
 | File | Job |
@@ -180,6 +198,7 @@ tests/            Unit tests, browser tests and a made-up FastAPI
 | `components/Card/` | Box for content, with a normal and a compact size |
 | `components/Timeline/` | The events of an order, joined by a line |
 | `components/Button/` | Main action button, with a loading state |
+| `components/ButtonLink/` | A link that looks like a button |
 | `components/IconButton/` | Square button with only an icon |
 | `components/TextField/` | Text input with label, icon and error message |
 | `components/Alert/` | Red box for a problem with the whole form or page |
