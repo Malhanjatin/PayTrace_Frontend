@@ -1,8 +1,8 @@
 /* ToggleButton: purple when it is on. */
 
 .button {
-  min-height: 2.75rem;
-  padding: 0 var(--space-4);
+  min-height: var(--control-height);
+  padding: 0 1.25rem;
   border: 1px solid var(--color-field-border);
   border-radius: var(--radius-sm);
   background: var(--color-field);

@@ -8,7 +8,7 @@
 }
 
 .heading h2 {
-  font-size: var(--text-lg);
+  font-size: var(--text-card);
   font-weight: 600;
   line-height: 1.444;
 }
@@ -32,9 +32,9 @@
 }
 
 .text {
-  margin-top: var(--space-1);
+  margin-top: var(--space-2);
   font-size: var(--text-md);
-  line-height: 1.8125;
+  line-height: 2;
 }
 
 .record {
@@ -58,8 +58,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
-  padding-top: var(--space-4);
+  gap: var(--space-3);
+  padding-top: var(--space-5);
   border-top: 1px solid var(--color-track);
 }
 
@@ -69,11 +69,11 @@
 
 .items {
   display: grid;
-  gap: 0.625rem;
+  gap: var(--space-4);
 }
 
 .item {
-  padding: 0.8125rem var(--space-4);
+  padding: var(--space-4) 1.25rem;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   transition:
@@ -97,6 +97,7 @@
 }
 
 .source {
+  margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }

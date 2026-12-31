@@ -5,11 +5,16 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding-block: 0.6875rem;
+  padding-block: 1.125rem;
   border-bottom: 1px solid var(--color-track);
 }
 
+.row:first-child {
+  padding-top: 0;
+}
+
 .row:last-child {
+  padding-bottom: 0;
   border-bottom: 0;
 }
 
@@ -18,6 +23,7 @@
 }
 
 .why {
+  margin-top: var(--space-1);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }

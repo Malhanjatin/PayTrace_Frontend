@@ -32,7 +32,7 @@ Build new screens from the parts below. Do not copy styles from another componen
 - **Size:** fields and buttons are `--control-height`. Controls use `--radius-sm`, cards `--radius-lg`.
 - **Spacing:** use the `--space-*` scale, `--field-gap` between fields and `--section-gap`
   before a main button.
-- **Page frame:** `--page-width` and `--page-padding`. Dashboard pages use the narrower `--dashboard-width`.
+- **Page frame:** `--page-width` and `--page-padding`. Dashboard pages use the wider `--dashboard-width`.
 
 ## Components
 
@@ -73,6 +73,9 @@ element around them, as `LoginSidePanel.module.css` does.
 
 ## Dashboard
 
+- Give it room. Cards are `--dashboard-gap` apart, have `--dashboard-padding` inside, and
+  `--dashboard-stack` between their parts. All three get smaller on tablets and phones. Rows of a
+  table or list are at least 3.5rem high.
 - Text is `--text-body`. Cards are `variant="compact" stack` with a `CardHeading`.
 - Purple means it worked, orange means it needs a person, grey means unknown or waiting. A word
   always says it too.

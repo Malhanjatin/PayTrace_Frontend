@@ -3,11 +3,11 @@
 .limits {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
-  gap: 1.25rem 1.75rem;
+  gap: var(--space-6);
 }
 
 .title {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
   font-size: inherit;
   font-weight: 600;
 }
@@ -15,6 +15,6 @@
 .items {
   padding-left: 1.25rem;
   color: var(--color-text-soft);
-  line-height: 1.733;
+  line-height: 1.875;
   list-style: disc;
 }
